@@ -80,3 +80,10 @@ The six sections are the six branches of doc 76, which closes the skill as its s
   become pages reached from a node of the doc 7 / 72 tree.
 - Three documents (73, 74, 75) hold 511 of the 759 pages. They are long prose and tables and
   are the biggest transcription job by far.
+
+## Questions for the professor (kept as printed until answered)
+
+- Doc 5, p. 17, table row «اِجتَمَعَ»: the تاء column reads «تَجتَمِع» with no final damma, while
+  the other three مضارع forms have it («أَجتَمِعُ، نَجتَمِعُ، يَجتَمِعُ»). Probably a dropped mark.
+- Doc 6: the definition of الصحيح reads «من أحرف العلة: (ا، و، ي)» on p. 19 and «من أحرف العلة
+  الثلاثة» on p. 21. The page uses p. 21's wording. Not an error, just two wordings.

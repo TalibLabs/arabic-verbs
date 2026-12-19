@@ -24,6 +24,24 @@ site and has shown it to the professor behind the material.
 - `.gitignore` ignores `*.pdf`, so the source PDF is not in the repo. Ask the owner for
   `sarf-doc-76.pdf` if you need to recheck the content.
 
+## Course pages (`docs/`, pilot started 20 Dec 2026)
+
+The whole course PDF is `الصرف.pdf` (759 pages, 77 documents, not in git); `docs-index.md` maps it.
+Doc 76 is the closing summary of the skill «مهارة تصنيف الأفعال»; docs 4–75 expand its six branches.
+
+- `docs/NN.html` = one page per course document (NN = document number); `docs/index.html` lists them.
+  Built so far: 04, 05, 06. Each page sets `window.TREE` and loads `assets/tree.js` + `assets/tree.css`.
+- The engine in `assets/` is generalised from `index.html`. **`index.html` keeps its own inline copy
+  on purpose**, so its `#nX` links never change; don't move it onto the shared engine without a
+  redirect map from old IDs.
+- New nodes need an explicit, unique `id` (Latin slug). Share links are `#id` or `#id.2` (third form).
+  The engine throws on a missing or duplicate id. Never rename a published id.
+- Extra node fields: `d` (definition, shown in the path panel; nodes with one get a small dot) and
+  `note` (a line under a forms card). Tables and «تفصيلات» go in `<section class="extra">` under the tree.
+- Transcription: from page crops at 220–240 dpi, letter for letter, keeping the PDF's own (often
+  partial) diacritics; no sukun added in tables. Doubts for the professor go in `docs-index.md`.
+- Test over HTTP (`python3 -m http.server` on a free port), not `file://`: iframes and fetches fail there.
+
 ## Content (the tree)
 
 The data lives in the `DATA` object in the script (with `CAT4` for the large branch). Helpers:
@@ -118,10 +136,9 @@ Take screenshots and actually look at the connectors and the path highlight.
 ## Git / deploy
 
 - GitHub Pages serves `main` from the root; changes go live a minute or two after a push.
-- Commit `701b89f` ("Improve the tree: direct links, search navigation, keyboard support") was made
-  in the claude.ai session, but **pushing from there was refused** (the Claude GitHub app had no
-  write access to TalibLabs). If that commit is not on GitHub, the owner uploaded the files by
-  hand or the change still needs to be pushed. Check `git log origin/main` first.
+- The claude.ai commit `701b89f` never reached GitHub; its changes were committed locally as
+  `7064b54` on 20 Dec 2026. Check `git log origin/main..main` for what still needs pushing, and push
+  only when the owner says so.
 
 ## Working with the owner
 
@@ -139,3 +156,7 @@ Take screenshots and actually look at the connectors and the path highlight.
   node, written or confirmed by the professor, since none are in the PDF.
 - Other documents from «وثائق علم الصرف» as further trees (the data model already supports this).
 - An embeddable version (iframe-friendly, no page padding) for the website.
+
+## Don't try next time
+
+- 2026-12-20: Started `http.server` on a fixed port (8765) that was already taken, and the browser loaded another app's page. Pick a free port (bind to port 0) and `curl` the title before testing.
