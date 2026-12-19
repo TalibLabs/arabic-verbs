@@ -30,14 +30,17 @@ The whole course PDF is `الصرف.pdf` (759 pages, 77 documents, not in git); 
 Doc 76 is the closing summary of the skill «مهارة تصنيف الأفعال»; docs 4–75 expand its six branches.
 
 - `docs/NN.html` = one page per course document (NN = document number); `docs/index.html` lists them.
-  Built so far: 04, 05, 06. Each page sets `window.TREE` and loads `assets/tree.js` + `assets/tree.css`.
+  Built so far: 01, 03, 04, 05, 06, 07, 08, 71, 72 (reading order in that sequence, then `../index.html`). Each page sets `window.TREE` and loads `assets/tree.js` + `assets/tree.css`.
 - The engine in `assets/` is generalised from `index.html`. **`index.html` keeps its own inline copy
   on purpose**, so its `#nX` links never change; don't move it onto the shared engine without a
   redirect map from old IDs.
 - New nodes need an explicit, unique `id` (Latin slug). Share links are `#id` or `#id.2` (third form).
   The engine throws on a missing or duplicate id. Never rename a published id.
-- Extra node fields: `d` (definition, shown in the path panel; nodes with one get a small dot) and
-  `note` (a line under a forms card). Tables and «تفصيلات» go in `<section class="extra">` under the tree.
+- Extra node fields: `d` (definition, shown in the path panel; nodes with one get a small dot),
+  `note` (a line under a forms card) and `tag` ('in' | 'out' | 'used' | 'unused': يدخل/لا يدخل في علم
+  الصرف، مستعمل، مهمل; 'unused' nodes are dark, as in the PDF). In `t`, forms and notes, `[x]` colours x
+  teal (added letter) and `{x}` orange (حرف الإلحاق), copying the PDF's colours; a doubled letter with
+  shadda can't be half-coloured, so those stay plain. Tables and «تفصيلات» go in `<section class="extra">` under the tree.
 - Transcription: from page crops at 220–240 dpi, letter for letter, keeping the PDF's own (often
   partial) diacritics; no sukun added in tables. Doubts for the professor go in `docs-index.md`.
 - Test over HTTP (`python3 -m http.server` on a free port), not `file://`: iframes and fetches fail there.

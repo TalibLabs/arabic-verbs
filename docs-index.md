@@ -87,3 +87,7 @@ The six sections are the six branches of doc 76, which closes the skill as its s
   the other three مضارع forms have it («أَجتَمِعُ، نَجتَمِعُ، يَجتَمِعُ»). Probably a dropped mark.
 - Doc 6: the definition of الصحيح reads «من أحرف العلة: (ا، و، ي)» on p. 19 and «من أحرف العلة
   الثلاثة» on p. 21. The page uses p. 21's wording. Not an error, just two wordings.
+- Doc 76 (the summary tree, `index.html`) lists فَعْنَلَ twice and فَعْلَلَ twice under مجرد رباعي ملحق به.
+  Doc 71 (p. 230) shows these are distinct patterns: **فَنعَلَ** (خَندَفَ, nun second) and **فَعنَلَ**
+  (قَلنَسَ, nun third), and فَعلَلَ twice with a different added lām: حَذلَقَ (third letter) and جَلبَبَ
+  (last letter). Doc 76's first فَعْنَلَ is probably فَنْعَلَ. Confirm before changing `index.html`.
