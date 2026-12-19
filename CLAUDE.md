@@ -1,0 +1,141 @@
+# CLAUDE.md: مشجرة الأفعال (arabic-verbs)
+
+Handoff notes from the claude.ai conversation where this project was built (7 Nov – 20 Dec 2026).
+Read this before changing anything.
+
+## What this is
+
+An interactive "مشجرة" (classification tree) of Arabic verb types in علم الصرف, built from one
+page of a PDF: «وثائق علم الصرف — الوثيقة [٧٦]: علم الصرف (الأفعال) / تصنيف الأفعال», published by
+the platform «لسان مبين» (https://lm.edu.sa/). The owner (Sudo / Talib) will embed or link it on that
+site and has shown it to the professor behind the material.
+
+- Live site (GitHub Pages, branch `main`, root): https://taliblabs.github.io/arabic-verbs/
+- Repo: https://github.com/TalibLabs/arabic-verbs
+- An earlier copy also exists as a claude.ai artifact; GitHub is now the source of truth.
+
+## Files
+
+- `index.html`: the whole app in one self-contained file (HTML + CSS + vanilla JS, no build step,
+  no dependencies apart from Google Fonts).
+- `مشجرة-تصنيف-الأفعال.html`: an identical copy kept for older links. **Keep both files
+  byte-identical**: after editing `index.html`, run `cp index.html مشجرة-تصنيف-الأفعال.html`.
+- `README.md`: Arabic description, live link and feature list. Update it when features change.
+- `.gitignore` ignores `*.pdf`, so the source PDF is not in the repo. Ask the owner for
+  `sarf-doc-76.pdf` if you need to recheck the content.
+
+## Content (the tree)
+
+The data lives in the `DATA` object in the script (with `CAT4` for the large branch). Helpers:
+`L(title, forms?, cols?)` creates a leaf, optionally a card of verb forms laid out in `cols`
+columns; `G(title, kids)` creates a group. `'|'` (SEP) inside a forms list draws a divider (the
+PDF has an orange bar there).
+
+The six branches under «تصنيف الأفعال»:
+1. من حيث الجمود والتصرف: جامد / متصرف (ناقص التصرف، تام التصرف)
+2. من حيث المضارعة والطلب: ماضٍ، مضارع، طلب
+3. من حيث الصحة والاعتلال: صحيح (مضعَّف: ثلاثي، رباعي / مهموز / سالم) و معتل (غير لفيف: مثال،
+   أجوف، ناقص / لفيف: مقرون، مفروق)
+4. من حيث التجرد والزيادة: مجرد (ثلاثي: ستة أبواب / رباعي: أصلي + ملحق به) و مزيد (ثلاثي: بحرف،
+   بحرفين، بثلاثة أحرف / رباعي: بحرف واحد، بحرفين؛ each with أصلي + ملحق به)
+5. من حيث التعدي واللزوم: ما يوصف بالتعدي أو اللزوم (لازم / متعدٍّ: إلى مفعول واحد، إلى مفعولين
+   [ليس أصلهما المبتدأ والخبر، أصلهما المبتدأ والخبر]، إلى ثلاثة) و ما لا يوصف بالتعدي ولا اللزوم
+6. من حيث البناء للفاعل والبناء لغيره: مبنيٌّ للفاعل، مبنيٌّ لغير الفاعل
+
+Content notes:
+- The form lists were transcribed from the PDF image (its text layer is garbled) and checked
+  against 500-dpi crops. Sukun marks were added for clarity; the PDF omits most of them.
+- The PDF itself repeats forms: in مجرد رباعي ملحق به, فَعْنَلَ and فَعْلَلَ each appear twice; in
+  مزيد رباعي بحرف واحد ملحق به, تَفَعْلَلَ appears twice. They are kept as printed. These are probably
+  distinct forms that lost their distinguishing marks (e.g. فَعْلَلَ as in جَلْبَبَ). **Do not "fix"
+  these without the owner or professor confirming the intended forms.**
+- افْعَنْلَأَ: an earlier version wrongly had tanween; this was fixed.
+- Node IDs (`n0`, `n1`, …) are assigned in build order and used in share links (`#n36-1` =
+  node 36, form index 1). **Inserting or reordering nodes changes the IDs and breaks shared
+  links.** If the data must change, consider stable explicit IDs and keep the old ones working.
+
+## Features (current)
+
+- Horizontal tree reading right to left (root on the right, children to the left). On screens up
+  to 900px wide it becomes an indented vertical outline.
+- On desktop the tree scales to fit the stage width (minimum 0.75), using a ResizeObserver.
+- Every label node is the same size (152×56) and every forms card the same width (300px). The
+  owner explicitly wants this equal, geometric look, even when the words differ in length.
+- Click a node to open or close it. «وضع التركيز» (focus mode, on by default) closes siblings when
+  a branch opens. Buttons: الفروع الستة, فتح الكل, طي الكل.
+- Selecting a node or form highlights the whole path from the root in the accent colour,
+  including the vertical spine segments (the `.hl` overlay spans built by `updateHL()`). The
+  breadcrumb steps are clickable. It shows the branch count and the forms under the node, plus a
+  «نسخ الرابط» button.
+- Share links in the hash (`#nX` or `#nX-i`) open and select that node or form on load.
+- Search ignores diacritics and normalises hamza forms, ى→ي and ة→ه. Non-matching nodes are
+  dimmed. Enter and Shift+Enter (or the next/previous buttons) step through the results; Escape
+  clears the search.
+- Keyboard: ↑ ↓ move between visible nodes, ← opens or goes deeper, → closes or goes to the
+  parent, Home/End, and `/` focuses search. The tree uses role=tree/treeitem with a roving
+  tabindex.
+- Closed nodes show a small badge with their number of children.
+
+## Design decisions (from the owner's feedback; keep them)
+
+- **RTL everywhere**: `<html lang="ar" dir="rtl">`; the title and the search box are right-aligned.
+  The owner pointed out an early left-aligned header as a bug.
+- **Light theme only**: the host website is light. Dark mode was deliberately removed.
+- **Colours come from the PDF and the لسان مبين identity**: deep teal ramp `--n1 #005d59`,
+  `--n2 #006f6a`, `--n3 #00807a` (root darkest), and burnt-orange accent `--accent #b34312` for
+  connectors, forms cards and the active path. Connector lines are a soft orange `--line #cfa48e`,
+  like the PDF's arrows. The main `h1` title uses `--n1`. The site's real CSS couldn't be
+  fetched; if the owner gives the exact brand codes, swap the tokens in `:root`.
+- **Forms (verbs with full diacritics) must be large and fully visible**: chip font 22px with
+  line-height 2. On phones there are fewer columns, and long entries (the six أبواب) get one per
+  row. Never let the marks get clipped.
+- **No source/credit lines on the page**: the owner asked to remove the eyebrow line «علم الصرف ·
+  وثائق علم الصرف · الوثيقة ٧٦» and the footer «المصدر: …».
+- **Connector geometry**: stubs, ticks and the spine share one centre line (`margin-top: -1px`,
+  `calc(50% - 1px)`). The owner reported a visible step between «علم الصرف (الأفعال)» and «تصنيف
+  الأفعال». Re-check the connectors after any change to node sizes or padding.
+- **Fonts**: the owner prefers the Thmanyah font family for Arabic, but its licence forbids web
+  embedding. It is named directly by family in the font stacks (`Thmanyah Sans` for
+  UI, `Thmanyah Serif Display` for titles, `Thmanyah Serif Text` for the verb forms), so it shows
+  wherever it is installed, falling back to IBM Plex Sans Arabic, Reem Kufi and Amiri. If lm.edu.sa
+  holds a web licence and hosts the page, its own font URLs can be added with `@font-face`.
+  **Never add Thmanyah font files to the repo.**
+- Printing was tried and removed: the tree split badly across six A4 pages. If it is needed
+  again, design a dedicated print layout (e.g. one page per main branch) instead of scaling.
+
+## Testing
+
+No test suite. Verify in a real browser, for example with Python Playwright against
+`file://…/index.html`:
+- desktop at 1366 wide and phone at 390 wide: no horizontal page scroll on the phone
+  (`scrollWidth` equals the viewport width), and no `pageerror`
+- searching «افتعل» gives 1 result; «رباعي» gives 3
+- clicking the افْتَعَلَ chip sets the hash to `#n36-1`; a fresh load of that hash selects it
+- the keyboard path from the root (↓ ↓ ← ↓) lands on «جامد»
+
+Take screenshots and actually look at the connectors and the path highlight.
+
+## Git / deploy
+
+- GitHub Pages serves `main` from the root; changes go live a minute or two after a push.
+- Commit `701b89f` ("Improve the tree: direct links, search navigation, keyboard support") was made
+  in the claude.ai session, but **pushing from there was refused** (the Claude GitHub app had no
+  write access to TalibLabs). If that commit is not on GitHub, the owner uploaded the files by
+  hand or the change still needs to be pushed. Check `git log origin/main` first.
+
+## Working with the owner
+
+- He usually writes in English, sometimes by voice dictation, and describes visual problems
+  loosely. Ask which two boxes or which screen size when a bug report is vague.
+- He reviews on laptop, tablet and phone. Every change must work at all three.
+- For Arabic prose and linguistic content he wants eloquent classical Arabic, and verbatim,
+  sourced quotation for any Quran or hadith text. Don't invent scholarly attributions.
+- Before touching files outside this repo on his Mac, name the path and ask first.
+
+## Ideas he may want next (not started)
+
+- Exact brand colours and font from lm.edu.sa.
+- Examples for each pattern (e.g. فَعَلَ يَفْعُلُ ← نَصَرَ يَنْصُرُ) or short explanations per
+  node, written or confirmed by the professor, since none are in the PDF.
+- Other documents from «وثائق علم الصرف» as further trees (the data model already supports this).
+- An embeddable version (iframe-friendly, no page padding) for the website.
