@@ -14,6 +14,9 @@
      forms  list of verb forms shown as chips ('|' draws a divider)
      cols   columns for the chips (default 3, or 1 for a single form)
      note   short line shown under the chips
+     tag    'in' | 'out' | 'used' | 'unused': a label on the node (يدخل / لا يدخل في علم الصرف، مستعمل، مهمل)
+   In t, forms and note, [x] colours x as an added letter (teal) and {x} as حرف الإلحاق (orange),
+   as the PDF does; search ignores the brackets.
      kids   child nodes
 */
 (function () {
@@ -29,7 +32,7 @@
 
   function norm(s) {
     return (s || '')
-      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[\u064B-\u065F\u0670\u0640\[\]{}]/g, '')
       .replace(/[أإآٱ]/g, 'ا')
       .replace(/ى/g, 'ي')
       .replace(/ة/g, 'ه')
@@ -43,6 +46,19 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  /* fill el with s, turning [x] and {x} into coloured spans */
+  function rich(el, s) {
+    var re = /\[([^\]]*)\]|\{([^}]*)\}/g, last = 0, m;
+    while ((m = re.exec(s))) {
+      if (m.index > last) el.appendChild(document.createTextNode(s.slice(last, m.index)));
+      el.appendChild(mk('span', m[1] != null ? 'zy' : 'lh', m[1] != null ? m[1] : m[2]));
+      last = re.lastIndex;
+    }
+    if (last < s.length) el.appendChild(document.createTextNode(s.slice(last)));
+    return el;
+  }
+  function plain(s) { return (s || '').replace(/[\[\]{}]/g, ''); }
+  var TAGS = { 'in': 'يدخل في علم الصرف', out: 'لا يدخل في علم الصرف', used: 'مستعمل', unused: 'مهمل' };
   function realForms(n) { return n.forms.filter(function (f) { return f !== SEP; }); }
   function leafCount(n) {
     if (n.forms) return realForms(n).length;
@@ -62,7 +78,7 @@
     var li = mk('li', 'kid' + (depth === 0 ? ' top' : ''));
     li.setAttribute('role', 'none');
     var row = mk('div', 'row');
-    var btn = mk('button', 'node k-' + kind + (n.forms ? ' has-forms' : '') + (n.d ? ' has-def' : ''));
+    var btn = mk('button', 'node k-' + kind + (n.forms ? ' has-forms' : '') + (n.d ? ' has-def' : '') + (n.tag ? ' t-' + n.tag : ''));
     btn.type = 'button';
     btn.tabIndex = -1;
     btn.setAttribute('role', 'treeitem');
@@ -71,7 +87,8 @@
 
     n.chips = [];
     if (n.forms) {
-      var lbl = mk('span', 'lbl', n.t);
+      var lbl = mk('span', 'lbl');
+      lbl.appendChild(rich(mk('span', ''), n.t));
       var cnt = realForms(n).length;
       if (cnt > 1) lbl.appendChild(mk('small', '', ar(cnt) + ' صيغ'));
       btn.appendChild(lbl);
@@ -82,17 +99,20 @@
       var idx = 0;
       n.forms.forEach(function (f) {
         if (f === SEP) { chips.appendChild(mk('span', 'sep')); return; }
-        var c = mk('span', 'chip', f);
+        var c = rich(mk('span', 'chip'), f);
         c.style.setProperty('--i', idx);
         c.dataset.i = idx++;
         chips.appendChild(c);
-        n.chips.push({ el: c, text: f });
+        n.chips.push({ el: c, text: plain(f) });
       });
       btn.appendChild(chips);
-      if (n.note) btn.appendChild(mk('span', 'note', n.note));
-      btn.setAttribute('aria-label', n.t + ': ' + realForms(n).join('، ') + (n.note ? '. ' + n.note : ''));
+      if (n.note) btn.appendChild(rich(mk('span', 'note'), n.note));
+      if (n.tag) btn.appendChild(mk('span', 'tagline ' + n.tag, TAGS[n.tag]));
+      btn.setAttribute('aria-label', plain(n.t) + ': ' + realForms(n).map(plain).join('، ') + (n.note ? '. ' + plain(n.note) : '') + (n.tag ? '. ' + TAGS[n.tag] : ''));
     } else {
-      btn.appendChild(mk('span', 'txt', n.t));
+      var txt = rich(mk('span', 'txt'), n.t);
+      if (n.tag) { txt.appendChild(mk('span', 'tagline ' + n.tag, TAGS[n.tag])); btn.classList.add('tagged'); }
+      btn.appendChild(txt);
     }
     if (hasKids) {
       var tog = mk('span', 'tog');
@@ -174,14 +194,14 @@
     path.forEach(function (p, i) {
       if (i > 0) crumb.appendChild(mk('span', 'arrow', '\u2190'));
       var isLast = i === path.length - 1 && !chipText;
-      var b = mk('button', 'step' + (isLast ? ' last' : ''), p.t);
+      var b = mk('button', 'step' + (isLast ? ' last' : ''), plain(p.t));
       b.type = 'button';
       b.addEventListener('click', function () { openPath(p); select(p); writeHash(); p.btn.focus({ preventScroll: true }); p.btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
       crumb.appendChild(b);
     });
     if (chipText) {
       crumb.appendChild(mk('span', 'arrow', '\u2190'));
-      crumb.appendChild(mk('span', 'form', chipText));
+      crumb.appendChild(mk('span', 'form', plain(chipText)));
     }
     var n = path[path.length - 1];
     var tail = mk('span', 'tail');
@@ -194,7 +214,7 @@
     crumb.appendChild(tail);
     if (n.d) {
       var d = mk('p', 'def');
-      d.appendChild(mk('b', '', n.t + ': '));
+      d.appendChild(mk('b', '', plain(n.t) + ': '));
       d.appendChild(document.createTextNode(n.d));
       crumb.appendChild(d);
     }

@@ -210,3 +210,33 @@ table.conj td.pre { color: var(--accent); font: 600 15px var(--ui); width: 2.2em
 table.conj td.m, table.conj td.t { background: var(--bg); }
 table.conj tbody tr:hover td { background: var(--accent-soft); }
 @media (max-width: 900px) { .extra { padding: 14px 12px; } }
+
+/* coloured letters inside forms, as in the PDF: added letters teal, حرف الإلحاق orange */
+.zy { color: var(--n3); }
+.lh { color: var(--accent); }
+.chip.sel .zy { color: #b9f0ea; }
+.chip.sel .lh { color: #ffd9c2; }
+.node.k-root .zy, .node.k-sub .zy, .node.k-cat .zy { color: #b9f0ea; }
+.node.k-root .lh, .node.k-sub .lh, .node.k-cat .lh { color: #ffd9c2; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--muted); }
+.legend .zy, .legend .lh { font: 700 18px var(--form); }
+
+/* «يدخل / لا يدخل في علم الصرف» on a node */
+.tagline { display: block; font: 600 11.5px/1.4 var(--ui); }
+.tagline.in { color: var(--n1); }
+.tagline.out { color: var(--accent-ink); }
+.node.k-cat .tagline, .node.k-sub .tagline, .node.k-root .tagline { color: #fff; opacity: .9; }
+.node.has-forms .tagline { font-size: 12.5px; }
+.tagline.used { color: var(--n1); }
+.tagline.unused { color: rgba(255, 255, 255, .85); }
+.node.t-unused { background: #22384f; border-color: #22384f; color: #fff; }
+
+/* simple two-column table (lesson pointers and the like) */
+table.plain { border-collapse: collapse; width: 100%; }
+table.plain th { background: var(--n1); color: #fff; font: 600 15px var(--ui); padding: 8px 12px; text-align: start; }
+table.plain td { border-top: 1px solid var(--border); padding: 8px 12px; line-height: 1.7; }
+table.plain td:first-child { color: var(--accent-ink); font-weight: 600; }
+
+/* Quran quotations, letter for letter from the document */
+.ayat { list-style: none; padding: 0; display: grid; gap: 8px; }
+.ayat .q { font: 400 22px/2.1 var(--form); color: var(--n1); }
