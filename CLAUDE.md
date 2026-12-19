@@ -118,6 +118,11 @@ Content notes:
   wherever it is installed, falling back to IBM Plex Sans Arabic, Reem Kufi and Amiri. If lm.edu.sa
   holds a web licence and hosts the page, its own font URLs can be added with `@font-face`.
   **Never add Thmanyah font files to the repo.**
+  Checked 20 Dec 2026: the fonts are installed on the owner's Mac (`~/Library/Fonts/thmanyah*.otf`) and
+  Chrome there renders them. Visitors without them installed (phones, tablets, lm.edu.sa) see the
+  fallback. The owner wants Thmanyah for everyone. Thmanyah's FAQ (ask.thmanyah.com, which refuses
+  automated fetches) is reported to permit websites but forbid redistributing the files; self-hosting
+  is not settled. Self-host only after Thmanyah (font@thmanyah.com) or the licence text confirms it.
 - Printing was tried and removed: the tree split badly across six A4 pages. If it is needed
   again, design a dedicated print layout (e.g. one page per main branch) instead of scaling.
 
