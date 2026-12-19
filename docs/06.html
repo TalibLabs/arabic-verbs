@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تصنيف الأفعال من حيث الصحة والاعتلال</title>
+<meta name="description" content="مشجرة تفاعلية: الفعل الصحيح (المضعّف، المهموز، السالم) والمعتل (المثال، الأجوف، الناقص، اللفيف)، بتعريفاتها وأمثلتها.">
+<meta name="theme-color" content="#005d59">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23005d59'/%3E%3Cpath d='M44 32H34M34 18v28M34 18h-8M34 46h-8M34 32h-8' stroke='%23e3b9a3' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='5' fill='%23fff'/%3E%3Ccircle cx='22' cy='18' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='32' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='46' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/tree.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <nav class="sitenav" aria-label="التنقل بين المشجرات">
+      <a href="index.html">فهرس المشجرات</a>
+      <a href="05.html" rel="prev">→ السابق: من حيث المضيّ والمضارعة والطلب</a>
+      <span class="sp"></span>
+      <a href="../index.html">المشجرة الجامعة لتصنيف الأفعال ←</a>
+    </nav>
+    <h1>تصنيف الأفعال من حيث الصحة والاعتلال</h1>
+    <p class="lead">اضغط على أي عقدة لفتح فروعها، وعلى أي عقدة عليها نقطة لقراءة تعريفها في لوحة المسار. وتحت المشجرة تفصيلات في الألف والهمزة وحروف العلة.<span class="hide-narrow"> <kbd>↑</kbd> <kbd>↓</kbd> بين العقد، و<kbd>←</kbd> للفتح، و<kbd>→</kbd> للصعود، و<kbd>/</kbd> للبحث.</span></p>
+  </header>
+
+  <div class="bar" role="toolbar" aria-label="أدوات المشجرة">
+    <div class="grow">
+      <input id="q" type="search" dir="rtl" lang="ar" placeholder="ابحث عن فعل أو مصطلح، مثل: قال" aria-label="بحث في المشجرة" autocomplete="off">
+    </div>
+    <button class="ctl" id="btn-focus" type="button" aria-pressed="true">وضع التركيز</button>
+    <button class="ctl" id="btn-main" type="button">الفروع الرئيسة</button>
+    <button class="ctl" id="btn-all" type="button">فتح الكل</button>
+    <button class="ctl" id="btn-none" type="button">طي الكل</button>
+  </div>
+  <div class="searchnav" id="searchnav" aria-live="polite">
+    <span id="count"></span>
+    <button class="ctl" id="hit-prev" type="button" hidden>السابق</button>
+    <button class="ctl" id="hit-next" type="button" hidden>التالي</button>
+  </div>
+
+  <div class="crumb" id="crumb" aria-live="polite"><span class="empty">اختر أي عقدة أو فعل لعرض مساره وتعريفه.</span></div>
+
+  <div class="stage" id="stage"><div class="fit" id="fit"><ul class="tree" id="tree" role="tree" aria-label="مشجرة الصحة والاعتلال"></ul></div></div>
+
+  <section class="extra" aria-labelledby="h-tafsil">
+    <h2 id="h-tafsil">تفصيلات مهمة</h2>
+    <h3>الألف شيء والهمزة شيء</h3>
+    <ul>
+      <li><span class="k">الهمزة:</span> تقع في بداية الكلمة ووسطها وآخرها، <span class="k">مثل:</span> <span class="f">(أَكَلَ، اكتمل، سأل، قرأ)</span></li>
+      <li><span class="k">الألف:</span> لا تقع في بداية الكلمة وتقع في وسطها وآخرها، <span class="k">مثل:</span> <span class="f">(قال، باع، دعا، رجا، مشى، سعى)</span></li>
+    </ul>
+    <h3>حروف العلة (الألف والواو والياء)</h3>
+    <p>تسمى <span class="k">حروف مدٍّ</span> إذا كانت حركة ما قبلها من جنسها (أي: إذا كان قبل الألف فتحة، وقبل الواو ضمة، وقبل الياء كسرة) <span class="k">مثل:</span> <span class="f">(يَسعَى، يَدعُو، يَرمِي)</span> و<span class="f">(بَاب، حُوت، حِين)</span>،</p>
+    <p>وتسمى <span class="k">حروف لين</span> إذا كان ما قبلها مفتوحًا، <span class="k">مثل:</span> <span class="f">(يَسعَى، بَاب، خَوف، بَيت)</span>،</p>
+    <p>وبناء على ذلك:</p>
+    <ul>
+      <li>الألف في <span class="f">(يَسعَى، بَاب)</span> هي <span class="k">حرف علةٍ ومدٍّ ولينٍ</span>.</li>
+      <li>الواو في <span class="f">(يَدعُو، حُوت)</span> والياء في <span class="f">(يَرمِي، حِين)</span> هما <span class="k">حرفا علةٍ ومدٍّ</span>.</li>
+      <li>الواو في <span class="f">(خَوف)</span> والياء في <span class="f">(بَيت)</span> هما <span class="k">حرفا علةٍ ولينٍ</span>.</li>
+    </ul>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Cards show the six examples of the document's first page. Definitions (d) and notes come from its
+   «تفصيلات مهمة» pages; where those pages give a longer example list, it is quoted in full in d. */
+window.TREE = {
+  mainDepth: 3,
+  data: {
+    id: 'root', t: 'علم الصرف (الأفعال)', k: 'root', kids: [{
+      id: 'fil', t: 'الفعل', k: 'sub', kids: [
+        { id: 'sahih', t: 'صحيح', k: 'cat',
+          d: 'هو ما خلت أصوله من أحرف العلة الثلاثة، وهو ثلاثة أقسام.',
+          kids: [
+            { id: 'mudaaf', t: 'مضعَّف', d: 'ويسمى (الأصم)، وينقسم قسمين.', kids: [
+              { id: 'mudaaf-3', t: 'ثلاثي', forms: ['جَدَّ', 'حَدَّ', 'رَدَّ', 'سَدَّ', 'شَدَّ', 'صَدَّ'],
+                note: 'ما كان الحرف الثاني والثالث فيه من جنسٍ واحدٍ',
+                d: 'مثل: (جَدَّ، حَدَّ، رَدَّ، سَدَّ، شَدَّ، صَدَّ، عَدَّ، كَدَّ، مَدَّ ....)' },
+              { id: 'mudaaf-4', t: 'رباعي', forms: ['بَلبَلَ', 'تَلتَلَ', 'جَلجَلَ', 'حَلحَلَ', 'خَلخَلَ', 'زَلزَلَ'],
+                note: 'ما كان الحرفان الأول والثالث فيه من جنسٍ واحدٍ والحرفان الثاني والرابع من جنسٍ واحدٍ',
+                d: 'مثل: (بَلبَلَ، تَلتَلَ، جَلجَلَ، حَلحَلَ، خَلخَلَ، زَلزَلَ، صَلصَلَ، عَسعَسَ، قَلقَلَ ...)' }
+            ]},
+            { id: 'mahmuz', t: 'مهموز', forms: ['أَخَذَ', 'أَكَلَ', 'سَأَلَ', 'رَأَسَ', 'دَرَأَ', 'قَرَأَ'],
+              note: 'ما كان أحد حروفه همزة',
+              d: 'مثل: (أَخَذَ، أَفَلَ، أَكَلَ، رَأَسَ، دَأَبَ، سَأَلَ، بَرَأَ، دَرَأَ، قَرَأَ ...)' },
+            { id: 'salim', t: 'سالم', forms: ['نَصَرَ', 'ضَرَبَ', 'فَتَحَ', 'فَرِحَ', 'شَرُفَ', 'حَسِبَ'],
+              note: 'ما سلمت حروفه من التضعيف والهمز' }
+          ]},
+        { id: 'mutall', t: 'معتل', k: 'cat',
+          d: 'هو ما كان في أصوله حرف علةٍ أو أكثر، وهو قسمان.',
+          kids: [
+            { id: 'ghayr-lafif', t: 'غير لفيف', d: 'وهو ما كان فيه حرفُ علةٍ واحدٌ، وهو ثلاثة أقسام.', kids: [
+              { id: 'mithal', t: 'مثال', forms: ['وَجَدَ', 'وَعَدَ', 'وَفَدَ', 'يَئِسَ', 'يَبِسَ', 'يَسَرَ'],
+                note: 'ما كان الحرف الأول منه (فاء الفعل) حرف علة' },
+              { id: 'ajwaf', t: 'أجوف', forms: ['جَادَ', 'قَالَ', 'خَافَ', 'سَارَ', 'بَاعَ', 'مَالَ'],
+                note: 'ما كان الحرف الثاني منه (عين الفعل) حرف علة' },
+              { id: 'naqis', t: 'ناقص', forms: ['غَزَا', 'رَمَى', 'رَضِيَ', 'حَظِيَ', 'قَضُوَ', 'نَهُوَ'],
+                note: 'ما كان الحرف الثالث منه (لام الفعل) حرف علة' }
+            ]},
+            { id: 'lafif', t: 'لفيف', d: 'وهو ما كان فيه حرفان من حروف العلة، وهو قسمان.', kids: [
+              { id: 'mafruq', t: 'مفروق', forms: ['وَشَى', 'وَعَى', 'وَقَى', 'وَفَى', 'وَلِيَ', 'وَنِيَ'],
+                note: 'ما كان الحرفان الأول والثالث منه حرفي علة' },
+              { id: 'maqrun', t: 'مقرون', forms: ['أَوَى', 'حَوَى', 'رَوَى', 'هَوَى', 'جَوِيَ', 'قَوِيَ'],
+                note: 'ما كان الحرفان الثاني والثالث منه حرفي علة' }
+            ]}
+          ]}
+      ]
+    }]
+  }
+};
+</script>
+<script src="../assets/tree.js"></script>
+</body>
+</html>

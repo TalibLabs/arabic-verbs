@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تصنيف الأفعال من حيث المضيّ والمضارعة والطلب</title>
+<meta name="description" content="مشجرة تفاعلية: الماضي والمضارع والطلب، بتعريفاتها وأمثلتها وعلاماتها، وجدول نقل الأفعال الماضية إلى المضارع والطلب.">
+<meta name="theme-color" content="#005d59">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23005d59'/%3E%3Cpath d='M44 32H34M34 18v28M34 18h-8M34 46h-8M34 32h-8' stroke='%23e3b9a3' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='5' fill='%23fff'/%3E%3Ccircle cx='22' cy='18' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='32' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='46' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/tree.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <nav class="sitenav" aria-label="التنقل بين المشجرات">
+      <a href="index.html">فهرس المشجرات</a>
+      <a href="04.html" rel="prev">→ السابق: من حيث التصرف والجمود</a>
+      <span class="sp"></span>
+      <a href="06.html" rel="next">التالي: من حيث الصحة والاعتلال ←</a>
+    </nav>
+    <h1>تصنيف الأفعال من حيث المضيّ والمضارعة والطلب</h1>
+    <p class="lead">اضغط على أي عقدة لفتح فروعها، وعلى أي عقدة عليها نقطة لقراءة تعريفها في لوحة المسار. وتحت المشجرة جدول ينقل طائفة من الأفعال الماضية إلى المضارع والطلب.<span class="hide-narrow"> <kbd>↑</kbd> <kbd>↓</kbd> بين العقد، و<kbd>←</kbd> للفتح، و<kbd>→</kbd> للصعود، و<kbd>/</kbd> للبحث.</span></p>
+  </header>
+
+  <div class="bar" role="toolbar" aria-label="أدوات المشجرة">
+    <div class="grow">
+      <input id="q" type="search" dir="rtl" lang="ar" placeholder="ابحث عن فعل أو مصطلح، مثل: نون التوكيد" aria-label="بحث في المشجرة" autocomplete="off">
+    </div>
+    <button class="ctl" id="btn-focus" type="button" aria-pressed="true">وضع التركيز</button>
+    <button class="ctl" id="btn-main" type="button">الفروع الرئيسة</button>
+    <button class="ctl" id="btn-all" type="button">فتح الكل</button>
+    <button class="ctl" id="btn-none" type="button">طي الكل</button>
+  </div>
+  <div class="searchnav" id="searchnav" aria-live="polite">
+    <span id="count"></span>
+    <button class="ctl" id="hit-prev" type="button" hidden>السابق</button>
+    <button class="ctl" id="hit-next" type="button" hidden>التالي</button>
+  </div>
+
+  <div class="crumb" id="crumb" aria-live="polite"><span class="empty">اختر أي عقدة أو فعل لعرض مساره وتعريفه.</span></div>
+
+  <div class="stage" id="stage"><div class="fit" id="fit"><ul class="tree" id="tree" role="tree" aria-label="مشجرة الماضي والمضارع والطلب"></ul></div></div>
+
+  <section class="extra" aria-labelledby="h-naql">
+    <h2 id="h-naql">نقل مجموعة من الأفعال الماضية إلى حالتي المضارع والطلب</h2>
+    <div class="tablewrap">
+      <table class="conj">
+        <thead>
+          <tr><th scope="col">الماضي</th><th scope="colgroup" colspan="8" class="mid">المضارع (حروف المضارعة: أ ن ي ت)</th><th scope="col">الطلب</th></tr>
+        </thead>
+        <tbody id="naql"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+window.TREE = {
+  mainDepth: 3,
+  data: {
+    id: 'root', t: 'علم الصرف (الأفعال)', k: 'root', kids: [{
+      id: 'fil', t: 'الفعل', k: 'sub', kids: [
+        { id: 'madi', t: 'ماض', k: 'cat', d: 'هو ما دلَّ على حدوث شيءٍ قبل زمن التكلم.', kids: [
+          { id: 'madi-mithal', t: 'مثل', forms: ['أَخَذَ', 'بَكَى', 'تَعَلَّمَ', 'ثَابَرَ', 'جَالَ'] },
+          { id: 'madi-alama', t: 'علامته', kids: [
+            { id: 'madi-ta-fail', t: 'قبول تاء الفاعل بعده', forms: ['(... + تُ/ تَ/ تِ)'] },
+            { id: 'madi-ta-tanith', t: 'قبول تاء التأنيث بعده', forms: ['(... + تْ)'] }
+          ]}
+        ]},
+        { id: 'mudari', t: 'مضارع', k: 'cat', d: 'هو ما دلَّ على حدوث شيءٍ في زمن التكلم أو بعده، فهو صالح للحال والاستقبال.', kids: [
+          { id: 'mudari-mithal', t: 'مثل', forms: ['آخُذُ', 'نَأْخُذُ', 'يَأْخُذُ', 'تَأْخُذُ'], cols: 2 },
+          { id: 'mudari-alama', t: 'علامته', kids: [
+            { id: 'mudari-lam', t: 'قبول (لم) قبله', forms: ['(لم + ......)'] },
+            { id: 'mudari-lan', t: 'قبول (لن) قبله', forms: ['(لن + ......)'] }
+          ]}
+        ]},
+        { id: 'talab', t: 'طلب', k: 'cat', d: 'هو ما يُطلب به حصولُ شيءٍ بعد زمن التكلُّم.', kids: [
+          { id: 'talab-mithal', t: 'مثل', forms: ['خُذ', 'ابكِ', 'تَعلَّم', 'ثَابِر', 'جُل'] },
+          { id: 'talab-alama', t: 'علامته', kids: [
+            { id: 'talab-nun', t: 'قبول نون التوكيد بعده مع دلالته على الطلب', forms: ['(.... + نَّ)'] },
+            { id: 'talab-ya', t: 'قبول ياء المخاطبة بعده مع دلالته على الطلب', forms: ['(.... + ي يا هندُ)'] }
+          ]}
+        ]}
+      ]
+    }]
+  }
+};
+
+/* the table on the document's second page, transcribed as printed (the PDF omits most sukun):
+   past, then the present with أ ن ي ت, then the imperative */
+(function () {
+  var ROWS = [
+    ['كَتَبَ', 'أَكتُبُ', 'نَكتُبُ', 'يَكتُبُ', 'تَكتُبُ', 'اُكتُب'],
+    ['شَدَّ', 'أَشُدُّ', 'نَشُدُّ', 'يَشُدُّ', 'تَشُدُّ', 'اُشدُد / شُدَّ'],
+    ['أَكَلَ', 'آكُلُ', 'نَأكُلُ', 'يَأكُلُ', 'تَأكُلُ', 'كُل'],
+    ['وَعَدَ', 'أَعِدُ', 'نَعِدُ', 'يَعِدُ', 'تَعِدُ', 'عِد'],
+    ['قَالَ', 'أَقُولُ', 'نَقُولُ', 'يَقُولُ', 'تَقُولُ', 'قُل'],
+    ['رَمَى', 'أَرمِي', 'نَرمِي', 'يَرمِي', 'تَرمِي', 'اِرمِ'],
+    ['دَحرَجَ', 'أُدَحرِجُ', 'نُدَحرِجُ', 'يُدَحرِجُ', 'تُدَحرِجُ', 'دَحرِج'],
+    ['أَكرَمَ', 'أُكرِمُ', 'نُكرِمُ', 'يُكرِمُ', 'تُكرِمُ', 'أَكرِم'],
+    ['قَاتَلَ', 'أُقَاتِلُ', 'نُقَاتِلُ', 'يُقَاتِلُ', 'تُقَاتِلُ', 'قَاتِل'],
+    ['قَطَّعَ', 'أُقَطِّعُ', 'نُقَطِّعُ', 'يُقَطِّعُ', 'تُقَطِّعُ', 'قَطِّع'],
+    ['اِنكَسَرَ', 'أَنكَسِرُ', 'نَنكَسِرُ', 'يَنكَسِرُ', 'تَنكَسِرُ', 'اِنكَسِر'],
+    ['اِجتَمَعَ', 'أَجتَمِعُ', 'نَجتَمِعُ', 'يَجتَمِعُ', 'تَجتَمِع', 'اِجتَمِع'],
+    ['اِحمَرَّ', 'أَحمَرُّ', 'نَحمَرُّ', 'يَحمَرُّ', 'تَحمَرُّ', 'اِحمَرَّ'],
+    ['تَعَلَّمَ', 'أَتَعَلَّمُ', 'نَتَعَلَّمُ', 'يَتَعَلَّمُ', 'تَتَعَلَّمُ', 'تَعَلَّم'],
+    ['تَبَاعَدَ', 'أَتَبَاعَدُ', 'نَتَبَاعَدُ', 'يَتَبَاعَدُ', 'تَتَبَاعَدُ', 'تَبَاعَد'],
+    ['اِستَخرَجَ', 'أَستَخرِجُ', 'نَستَخرِجُ', 'يَستَخرِجُ', 'تَستَخرِجُ', 'اِستَخرِج'],
+    ['اِعشَوشَبَ', 'أَعشَوشِبُ', 'نَعشَوشِبُ', 'يَعشَوشِبُ', 'تَعشَوشِبُ', 'اِعشَوشِب'],
+    ['اِطمَأَنَّ', 'أَطمَئِنُّ', 'نَطمَئِنُّ', 'يَطمَئِنُّ', 'تَطمَئِنُّ', 'اِطمَئِنَّ'],
+    ['تَمَسكَنَ', 'أَتَمَسكَنُ', 'نَتَمَسكَنُ', 'يَتَمَسكَنُ', 'تَتَمَسكَنُ', 'تَمَسكَن']
+  ];
+  var PRE = ['أ', 'ن', 'ي', 'ت'];
+  var tb = document.getElementById('naql');
+  ROWS.forEach(function (r) {
+    var tr = document.createElement('tr');
+    function td(cls, text) { var c = document.createElement('td'); if (cls) c.className = cls; c.textContent = text; tr.appendChild(c); }
+    td('m', r[0]);
+    for (var i = 0; i < 4; i++) { td('pre', PRE[i]); td('', r[i + 1]); }
+    td('t', r[5]);
+    tb.appendChild(tr);
+  });
+})();
+</script>
+<script src="../assets/tree.js"></script>
+</body>
+</html>
