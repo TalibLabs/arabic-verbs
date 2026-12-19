@@ -75,6 +75,10 @@
 .tag.wait { background: var(--accent-soft); color: var(--accent-ink); }
 .meta a { position: relative; z-index: 1; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 4px; }
 .subs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+.subs li.done { background: var(--grp-bg); border-color: var(--grp-bd); }
+.subs li a { position: relative; z-index: 1; color: var(--n1); text-decoration: none; }
+.subs li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tag.part { background: #fff6d8; color: #7a5a00; }
 .subs li { font-size: 13px; padding: 3px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); color: var(--ink); }
 
 @media (max-width: 600px) {
@@ -92,7 +96,7 @@
   <header class="intro">
     <h1>مهارة تصنيف الأفعال</h1>
     <p class="lead">تُصنَّف الأفعال في علم الصرف من ست جهات. لكل جهةٍ هنا مشجرةٌ تفاعلية بتعريفاتها وأمثلتها، وتجمعها كلَّها المشجرة الجامعة.</p>
-    <div class="progress"><span class="bar" aria-hidden="true"><i style="width: 50%"></i></span><span>أُنجز ٣ من ٦ أقسام</span></div>
+    <div class="progress"><span class="bar" aria-hidden="true"><i style="width: 58%"></i></span><span>أُنجزت ثلاثة أقسام كاملة وبعض الرابع</span></div>
   </header>
 
   <section class="summary" aria-labelledby="h-sum">
@@ -136,20 +140,21 @@
           <div class="meta"><span class="tag ok">جاهزة</span><a href="../index.html#n11">موضعها في المشجرة الجامعة</a></div>
         </div>
       </li>
-      <li class="stop soon">
+      <li class="stop ready">
         <span class="num" aria-hidden="true">٤</span>
         <div class="card">
-          <h3>من حيث التجرد والزيادة</h3>
+          <h3><a href="07.html">من حيث التجرد والزيادة</a></h3>
           <ul class="subs" aria-label="موضوعات هذا القسم">
-            <li>أبواب الفعل الثلاثي المجرد</li>
+            <li class="done"><a href="08.html">أبواب الفعل الثلاثي المجرد</a></li>
             <li>الاشتراك بين أبواب الثلاثي المجرد</li>
             <li>وسائل العلماء في ضبط عين الثلاثي المجرد</li>
             <li>الفعل الرباعي المجرد</li>
             <li>أبواب الفعل الثلاثي المزيد</li>
             <li>أبواب الفعل الرباعي المزيد</li>
-            <li>الأبنية الملحقة</li>
+            <li class="done"><a href="71.html">أبنية الأفعال الملحقة</a></li>
+            <li class="done"><a href="72.html">خريطة كلية لهذا التصنيف</a></li>
           </ul>
-          <div class="meta"><span class="tag wait">قيد الإعداد</span><a href="../index.html#n26">موضعه في المشجرة الجامعة</a></div>
+          <div class="meta"><span class="tag part">بعضها جاهز</span><a href="../index.html#n26">موضعه في المشجرة الجامعة</a></div>
         </div>
       </li>
       <li class="stop soon">
@@ -182,15 +187,15 @@
   <section class="group" aria-labelledby="h-more">
     <h2 id="h-more">قبل المهارة وبعدها</h2>
     <ol class="map">
-      <li class="stop soon">
+      <li class="stop ready">
         <span class="num" aria-hidden="true">أ</span>
         <div class="card">
-          <h3>المدخل إلى علم الصرف</h3>
+          <h3><a href="01.html">المدخل إلى علم الصرف</a></h3>
           <ul class="subs" aria-label="موضوعات هذا القسم">
-            <li>ما يدخل في علم الصرف وما لا يدخل فيه من الكلمات</li>
-            <li>خريطة التصور الكلي لعلم الصرف</li>
+            <li class="done"><a href="01.html">ما يدخل في علم الصرف وما لا يدخل فيه من الكلمات</a></li>
+            <li class="done"><a href="03.html">خريطة التصور الكلي لعلم الصرف</a></li>
           </ul>
-          <div class="meta"><span class="tag wait">قيد الإعداد</span></div>
+          <div class="meta"><span class="tag ok">جاهزة</span></div>
         </div>
       </li>
       <li class="stop soon">
