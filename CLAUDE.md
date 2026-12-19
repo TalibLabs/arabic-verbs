@@ -118,7 +118,7 @@ Content notes:
 - **Fonts**: the owner prefers the Thmanyah font family for Arabic, but its licence forbids web
   embedding. It is named directly by family in the font stacks (`Thmanyah Sans` for
   UI, `Thmanyah Serif Display` for titles, `Thmanyah Serif Text` for the verb forms), so it shows
-  wherever it is installed, falling back to IBM Plex Sans Arabic, Reem Kufi and Amiri. If lm.edu.sa
+  wherever it is installed, falling back to IBM Plex Sans Arabic and Amiri (Reem Kufi was removed: the owner doesn't want it on titles). If lm.edu.sa
   holds a web licence and hosts the page, its own font URLs can be added with `@font-face`.
   **Never add Thmanyah font files to the repo.**
   Checked 20 Dec 2026: the fonts are installed on the owner's Mac (`~/Library/Fonts/thmanyah*.otf`) and
@@ -126,6 +126,9 @@ Content notes:
   fallback. The owner wants Thmanyah for everyone. Thmanyah's FAQ (ask.thmanyah.com, which refuses
   automated fetches) is reported to permit websites but forbid redistributing the files; self-hosting
   is not settled. Self-host only after Thmanyah (font@thmanyah.com) or the licence text confirms it.
+  Firefox with strict tracking protection + fingerprinting protection hides installed fonts from all
+  sites (even `local()`). Tested fix that keeps both protections on: in about:config set
+  `privacy.fingerprintingProtection.overrides` = `-FontVisibilityBaseSystem,-FontVisibilityLangPack`.
 - Printing was tried and removed: the tree split badly across six A4 pages. If it is needed
   again, design a dedicated print layout (e.g. one page per main branch) instead of scaling.
 

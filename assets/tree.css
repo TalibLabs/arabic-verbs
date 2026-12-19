@@ -6,7 +6,7 @@
   --accent: #b34312; --accent-ink: #92350d; --accent-soft: #fdf1ea; --accent-bd: #e3b9a3;
   --chip-bg: #ffffff; --line: #cfa48e;
   --ui: 'Thmanyah Sans', 'thmanyah sans', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
-  --display: 'Thmanyah Serif Display', 'thmanyah serif display', 'Thmanyah Sans', 'Reem Kufi', 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
+  --display: 'Thmanyah Serif Display', 'thmanyah serif display', 'Thmanyah Sans', 'thmanyah sans', 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
   --form: 'Thmanyah Serif Text', 'thmanyah serif text', 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Times New Roman', serif;
 }
 
