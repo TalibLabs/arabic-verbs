@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أبنية الأفعال الملحقة</title>
+<meta name="description" content="مشجرة تفاعلية: الأبنية الملحقة بالمجرد الرباعي وبالمزيد بالرباعي، مع تمييز حرف الإلحاق في كل بناء.">
+<meta name="theme-color" content="#005d59">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23005d59'/%3E%3Cpath d='M44 32H34M34 18v28M34 18h-8M34 46h-8M34 32h-8' stroke='%23e3b9a3' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='5' fill='%23fff'/%3E%3Ccircle cx='22' cy='18' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='32' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='46' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/tree.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <nav class="sitenav" aria-label="التنقل بين المشجرات">
+      <a href="index.html">فهرس المشجرات</a>
+      <a href="08.html" rel="prev">→ السابق: أبواب الفعل الثلاثي المجرد</a>
+      <span class="sp"></span>
+      <a href="72.html" rel="next">التالي: خريطة كلية لتصنيف التجرد والزيادة ←</a>
+    </nav>
+    <h1>أبنية الأفعال الملحقة</h1>
+    <p class="lead">اضغط على أي عقدة لفتح فروعها، وعلى أي عقدة عليها نقطة لقراءة تعريفها في لوحة المسار. وفي كل بناء يظهر حرف الإلحاق بالبرتقالي، والحرف المزيد لغير الإلحاق بالأخضر.<span class="hide-narrow"> <kbd>↑</kbd> <kbd>↓</kbd> بين العقد، و<kbd>←</kbd> للفتح، و<kbd>→</kbd> للصعود، و<kbd>/</kbd> للبحث.</span></p>
+  </header>
+
+  <div class="bar" role="toolbar" aria-label="أدوات المشجرة">
+    <div class="grow">
+      <input id="q" type="search" dir="rtl" lang="ar" placeholder="ابحث عن بناء أو فعل، مثل: جورب" aria-label="بحث في المشجرة" autocomplete="off">
+    </div>
+    <button class="ctl" id="btn-focus" type="button" aria-pressed="true">وضع التركيز</button>
+    <button class="ctl" id="btn-main" type="button">الفروع الرئيسة</button>
+    <button class="ctl" id="btn-all" type="button">فتح الكل</button>
+    <button class="ctl" id="btn-none" type="button">طي الكل</button>
+  </div>
+  <div class="searchnav" id="searchnav" aria-live="polite">
+    <span id="count"></span>
+    <button class="ctl" id="hit-prev" type="button" hidden>السابق</button>
+    <button class="ctl" id="hit-next" type="button" hidden>التالي</button>
+  </div>
+
+  <div class="crumb" id="crumb" aria-live="polite"><span class="empty">اختر أي عقدة أو صيغة لعرض مسارها وتعريفها.</span></div>
+
+  <div class="stage" id="stage"><div class="fit" id="fit"><ul class="tree" id="tree" role="tree" aria-label="مشجرة أبنية الأفعال الملحقة"></ul></div></div>
+
+  <section class="extra" aria-labelledby="h-ilhaq">
+    <h2 id="h-ilhaq">قاعدة</h2>
+    <p>حرف الإلحاق لا يكون إلا في مقابل حرفٍ أصليٍّ.</p>
+    <p class="legend"><span><span class="lh">ـو</span> حرف الإلحاق</span><span><span class="zy">تـ</span> الحرف المزيد لغير الإلحاق</span></p>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+window.TREE = {
+  mainDepth: 3,
+  data: {
+    id: 'root', t: 'علم الصرف (الأفعال)', k: 'root', kids: [{
+      id: 'mulhaqa', t: 'أبنية الأفعال الملحقة', k: 'sub', kids: [
+        { id: 'bi-mujarrad', t: 'بالمجرد الرباعي', k: 'cat', kids: [
+          { id: 'b-fallala', t: 'فَعلَلَ: دَحرَجَ', cols: 1, forms: [
+            'فَ{و}عَلَ: جَ{و}رَبَ', 'فَ{ي}عَلَ: بَ{ي}طَرَ', 'فَ{ن}عَلَ: خَ{ن}دَفَ', 'فَع{وَ}لَ: جَه{وَ}رَ', 'فَع{يَ}لَ: شَر{يَ}فَ',
+            'فَع{لَ}لَ: حَذ{لَ}قَ', 'فَع{مَ}لَ: جَح{مَ}لَ', 'فَع{نَ}لَ: قَل{نَ}سَ', 'فَعلَ{لَ}: جَلبَ{بَ}', 'فَعلَ{ى}: جَعبَ{ى}'
+          ]}
+        ]},
+        { id: 'bi-mazid', t: 'المزيد بالرباعي', k: 'cat', kids: [
+          { id: 'b-tafallala', t: '{تَ}فَعلَلَ: {تَ}دَحرَجَ', cols: 1, forms: [
+            '[تَ]فَ{و}عَلَ: [تَ]جَ{و}رَبَ', '[تَ]فَ{ي}عَلَ: [تَ]خَ{ي}عَلَ', '[تَ]{مَ}فعَلَ: [تَ]{مَ}درَعَ', '[تَ]فَع{وَ}لَ: [تَ]رَه{وَ}كَ', '[تَ]فَع{يَ}لَ: [تَ]رَه{يَ}أَ',
+            '[تَ]فَع{لَ}لَ: [تَ]حَذ{لَ}قَ', '[تَ]فَ{أ}عَلَ: [تَ]رَ{أ}بَلَ', '[تَ]فَع{نَ}لَ: [تَ]قَل{نَ}سَ', '[تَ]فَعلَ{لَ}: [تَ]صَعرَ{رَ}', '[تَ]فَعلَ{ى}: [تَ]جَعبَ{ى}'
+          ]},
+          { id: 'b-ifanlala', t: '{اِ}فعَ{ن}لَلَ: {اِ}حرَ{ن}جَمَ', cols: 1, forms: [
+            '[اِ]فعَ[ن]لَ{ى}: [اِ]برَ[ن]تَ{ى}', '[اِ]فعَ[ن]لَ{لَ}: [اِ]سحَ[ن]كَ{كَ}', '[اِ]فعَ[ن]{مَ}لَ: [اِ]هرَ[ن]{مَ}عَ', '[اِ]فعَ[ن]لَ{أَ}: [اِ]جلَ[ن]ظَ{أَ}'
+          ]},
+          { id: 'b-ifallalla', t: '{اِ}فعَلَلَّ: {اِ}قشَعَرَّ', cols: 1, forms: [
+            '[اِ]فعَ{أ}لَّ: [اِ]خضَ{أَ}لَّ', '[اِ]ف{وَ}عَلَّ: [ا]ك{وَ}أَلَّ', '[اِ]ف{لَ}عَلَّ: [اِ]ز{لَ}غَبَّ', '[اِ]ف{مَ}عَلَّ: [اِ]س{مَ}دَرَّ'
+          ]}
+        ]}
+      ]
+    }]
+  }
+};
+</script>
+<script src="../assets/tree.js"></script>
+</body>
+</html>

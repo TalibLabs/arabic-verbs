@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تصنيف الأفعال من حيث التجرد والزيادة</title>
+<meta name="description" content="مشجرة تفاعلية: الفعل المجرد والمزيد، الثلاثي والرباعي، الأصلي والملحق به، بأمثلتها.">
+<meta name="theme-color" content="#005d59">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23005d59'/%3E%3Cpath d='M44 32H34M34 18v28M34 18h-8M34 46h-8M34 32h-8' stroke='%23e3b9a3' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='5' fill='%23fff'/%3E%3Ccircle cx='22' cy='18' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='32' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='46' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/tree.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <nav class="sitenav" aria-label="التنقل بين المشجرات">
+      <a href="index.html">فهرس المشجرات</a>
+      <a href="06.html" rel="prev">→ السابق: من حيث الصحة والاعتلال</a>
+      <span class="sp"></span>
+      <a href="08.html" rel="next">التالي: أبواب الفعل الثلاثي المجرد ←</a>
+    </nav>
+    <h1>تصنيف الأفعال من حيث التجرد والزيادة</h1>
+    <p class="lead">اضغط على أي عقدة لفتح فروعها، وعلى أي عقدة عليها نقطة لقراءة تعريفها في لوحة المسار.<span class="hide-narrow"> <kbd>↑</kbd> <kbd>↓</kbd> بين العقد، و<kbd>←</kbd> للفتح، و<kbd>→</kbd> للصعود، و<kbd>/</kbd> للبحث.</span></p>
+  </header>
+
+  <div class="bar" role="toolbar" aria-label="أدوات المشجرة">
+    <div class="grow">
+      <input id="q" type="search" dir="rtl" lang="ar" placeholder="ابحث عن فعل، مثل: دحرج" aria-label="بحث في المشجرة" autocomplete="off">
+    </div>
+    <button class="ctl" id="btn-focus" type="button" aria-pressed="true">وضع التركيز</button>
+    <button class="ctl" id="btn-main" type="button">الفروع الرئيسة</button>
+    <button class="ctl" id="btn-all" type="button">فتح الكل</button>
+    <button class="ctl" id="btn-none" type="button">طي الكل</button>
+  </div>
+  <div class="searchnav" id="searchnav" aria-live="polite">
+    <span id="count"></span>
+    <button class="ctl" id="hit-prev" type="button" hidden>السابق</button>
+    <button class="ctl" id="hit-next" type="button" hidden>التالي</button>
+  </div>
+
+  <div class="crumb" id="crumb" aria-live="polite"><span class="empty">اختر أي عقدة أو صيغة لعرض مسارها وتعريفها.</span></div>
+
+  <div class="stage" id="stage"><div class="fit" id="fit"><ul class="tree" id="tree" role="tree" aria-label="مشجرة التجرد والزيادة"></ul></div></div>
+
+  <section class="extra" aria-labelledby="h-note">
+    <h2 id="h-note">لاحظ</h2>
+    <p>أننا في أثناء دراسة هذا المبحث سندرس أيضًا: الوزن الصرفي، النحت، الإلحاق، حروف الزيادة، معاني الزيادة.</p>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+window.TREE = {
+  mainDepth: 4,
+  data: {
+    id: 'root', t: 'علم الصرف (الأفعال)', k: 'root', kids: [{
+      id: 'fil', t: 'الفعل', k: 'sub', kids: [
+        { id: 'mujarrad', t: 'مجرد', k: 'cat', kids: [
+          { id: 'mujarrad-3', t: 'مجرد الثلاثي', forms: ['نَصَرَ', 'ضَرَبَ', 'فَتَحَ', 'فَرِحَ', 'حَسِبَ', 'كَرُمَ'] },
+          { id: 'mujarrad-4', t: 'مجرد الرباعي', kids: [
+            { id: 'm4-asli', t: 'أصلي', kids: [
+              { id: 'm4-basit', t: 'بسيط', forms: ['دَحرَجَ'] },
+              { id: 'm4-manhut', t: 'منحوت', forms: ['بَسمَلَ'] }
+            ]},
+            { id: 'm4-mulhaq', t: 'ملحقٌ به', forms: ['جَلبَبَ', 'جَورَبَ', 'رَهوَكَ', 'بَيطَرَ', 'شَريَفَ', 'سَلقَى', 'قَلنَسَ'] }
+          ]}
+        ]},
+        { id: 'mazid', t: 'مزيد', k: 'cat', kids: [
+          { id: 'mazid-3', t: 'مزيد الثلاثي', forms: ['أَنزَلَ', 'نَازَلَ', 'نَزَّلَ', 'اِنكَسَرَ', 'اِجتَمَعَ', 'اِحمَرَّ', 'تَعَلَّمَ', 'تَبَاعَدَ', 'اِستَخرَجَ', 'اِعشَوشَبَ', 'اِحمَارَّ', 'اِجلَوَّذَ'] },
+          { id: 'mazid-4', t: 'مزيد الرباعي', kids: [
+            { id: 'z4-asli', t: 'أصلي', forms: ['تَدَحرَجَ', 'اِحرَنجَمَ', 'اِطمَأَنَّ'] },
+            { id: 'z4-mulhaq', t: 'ملحقٌ به', forms: ['تَجَلبَبَ', 'تَرَهوَكَ', 'تَشَيطَنَ', 'تَجَورَبَ', 'تَمَسكَنَ', 'تَسَلقَى', 'اِقعَنسَسَ', 'اِسلَنقَى'] }
+          ]}
+        ]}
+      ]
+    }]
+  }
+};
+</script>
+<script src="../assets/tree.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خريطة كلية لتصنيف التجرد والزيادة</title>
+<meta name="description" content="مشجرة تفاعلية جامعة لأبنية الفعل المجرد والمزيد، الثلاثي والرباعي، الأصلي والملحق به.">
+<meta name="theme-color" content="#005d59">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23005d59'/%3E%3Cpath d='M44 32H34M34 18v28M34 18h-8M34 46h-8M34 32h-8' stroke='%23e3b9a3' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='5' fill='%23fff'/%3E%3Ccircle cx='22' cy='18' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='32' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='46' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/tree.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <nav class="sitenav" aria-label="التنقل بين المشجرات">
+      <a href="index.html">فهرس المشجرات</a>
+      <a href="71.html" rel="prev">→ السابق: أبنية الأفعال الملحقة</a>
+      <span class="sp"></span>
+      <a href="../index.html" rel="next">المشجرة الجامعة لتصنيف الأفعال ←</a>
+    </nav>
+    <h1>خريطة كلية لتصنيف التجرد والزيادة</h1>
+    <p class="lead">اضغط على أي عقدة لفتح فروعها، وعلى أي عقدة عليها نقطة لقراءة تعريفها في لوحة المسار. وفي الأبنية يظهر حرف الإلحاق بالبرتقالي، والحرف المزيد لغير الإلحاق بالأخضر.<span class="hide-narrow"> <kbd>↑</kbd> <kbd>↓</kbd> بين العقد، و<kbd>←</kbd> للفتح، و<kbd>→</kbd> للصعود، و<kbd>/</kbd> للبحث.</span></p>
+  </header>
+
+  <div class="bar" role="toolbar" aria-label="أدوات المشجرة">
+    <div class="grow">
+      <input id="q" type="search" dir="rtl" lang="ar" placeholder="ابحث عن بناء، مثل: افعنلل" aria-label="بحث في المشجرة" autocomplete="off">
+    </div>
+    <button class="ctl" id="btn-focus" type="button" aria-pressed="true">وضع التركيز</button>
+    <button class="ctl" id="btn-main" type="button">الفروع الرئيسة</button>
+    <button class="ctl" id="btn-all" type="button">فتح الكل</button>
+    <button class="ctl" id="btn-none" type="button">طي الكل</button>
+  </div>
+  <div class="searchnav" id="searchnav" aria-live="polite">
+    <span id="count"></span>
+    <button class="ctl" id="hit-prev" type="button" hidden>السابق</button>
+    <button class="ctl" id="hit-next" type="button" hidden>التالي</button>
+  </div>
+
+  <div class="crumb" id="crumb" aria-live="polite"><span class="empty">اختر أي عقدة أو صيغة لعرض مسارها وتعريفها.</span></div>
+
+  <div class="stage" id="stage"><div class="fit" id="fit"><ul class="tree" id="tree" role="tree" aria-label="الخريطة الكلية لتصنيف التجرد والزيادة"></ul></div></div>
+
+  <section class="extra" aria-labelledby="h-legend">
+    <h2 id="h-legend">مفتاح الألوان</h2>
+    <p class="legend"><span><span class="lh">ـو</span> حرف الإلحاق</span><span><span class="zy">تـ</span> الحرف المزيد لغير الإلحاق</span></p>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+window.TREE = {
+  mainDepth: 3,
+  data: {
+    id: 'root', t: 'علم الصرف (الأفعال)', k: 'root', kids: [{
+      id: 'fil', t: 'الفعل', k: 'sub', kids: [
+        { id: 'mujarrad', t: 'مجرد', k: 'cat', kids: [
+          { id: 'mj3', t: 'مجرد الثلاثي', cols: 2, forms: ['فَعَلَ يَفعُلُ', 'فَعَلَ يَفعِلُ', 'فَعَلَ يَفعَلُ', 'فَعِلَ يَفعَلُ', 'فَعُلَ يَفعُلُ', 'فَعِلَ يَفعِلُ'],
+            note: 'قد يأتي الفعل مشتركا بين بابين فأكثر' },
+          { id: 'mj4', t: 'مجرد الرباعي', kids: [
+            { id: 'mj4-asli', t: 'أصلي', kids: [
+              { id: 'mj4-basit', t: 'بسيط', forms: ['فَعلَلَ'] },
+              { id: 'mj4-manhut', t: 'منحوت', forms: ['فَعلَلَ'] }
+            ]},
+            { id: 'mj4-mulhaq', t: 'ملحق به', forms: ['فَ{و}عَلَ', 'فَ{ي}عَلَ', 'فَ{ن}عَلَ', 'فَع{وَ}لَ', 'فَع{يَ}لَ', 'فَع{لَ}لَ', 'فَع{مَ}لَ', 'فَع{نَ}لَ', 'فَعلَ{لَ}', 'فَعلَ{ى}'] }
+          ]}
+        ]},
+        { id: 'mazid', t: 'مزيد', k: 'cat', kids: [
+          { id: 'mz3', t: 'مزيد الثلاثي', kids: [
+            { id: 'mz3-1', t: 'بحرف', forms: ['[أَ]فعَلَ', 'فَ[ا]عَلَ', 'فَعَّلَ'] },
+            { id: 'mz3-2', t: 'بحرفين', forms: ['[اِن]فَعَلَ', '[اِ]ف[تَ]عَلَ', '[اِ]فعَلَّ', '[تَ]فَ[ا]عَلَ', '[تَ]فَعَّلَ'] },
+            { id: 'mz3-3', t: 'بثلاثة', forms: ['[اِستَ]فعَلَ', '[اِ]فعَ[و]عَلَ', '[اِ]فعَ[ا]لَّ', '[اِ]فعَ[وَّ]لَ'] }
+          ]},
+          { id: 'mz4', t: 'مزيد الرباعي', kids: [
+            { id: 'mz4-asli', t: 'أصلي', kids: [
+              { id: 'mz4-1', t: 'بحرف', forms: ['[تَ]فَعلَلَ'] },
+              { id: 'mz4-2', t: 'بحرفين', forms: ['[اِ]فعَ[ن]لَلَ', '[اِ]فعَلَلَّ'], cols: 2 }
+            ]},
+            { id: 'mz4-mulhaq', t: 'ملحق به', kids: [
+              { id: 'mz4-tafallala', t: '[تَ]فَعلَلَ', forms: ['[تَ]فَ{و}عَلَ', '[تَ]فَ{ي}عَلَ', '[تَ]{مَ}فعَلَ', '[تَ]فَع{وَ}لَ', '[تَ]فَع{يَ}لَ', '[تَ]فَع{لَ}لَ', '[تَ]فَ{أ}عَلَ', '[تَ]فَع{نَ}لَ', '[تَ]فَعلَ{لَ}', '[تَ]فَعلَ{ى}'] },
+              { id: 'mz4-ifanlala', t: '[اِ]فعَ[ن]لَلَ', forms: ['[اِ]فعَ[ن]لَ{ى}', '[اِ]فعَ[ن]لَ{لَ}', '[اِ]فعَ[ن]{مَ}لَ', '[اِ]فعَ[ن]لَ{أَ}'], cols: 2 },
+              { id: 'mz4-ifallalla', t: '[اِ]فعَلَلَّ', forms: ['[اِ]فعَ{أ}لَّ', '[اِ]ف{وَ}عَلَّ', '[اِ]ف{لَ}عَلَّ', '[اِ]ف{مَ}عَلَّ'], cols: 2 }
+            ]}
+          ]}
+        ]}
+      ]
+    }]
+  }
+};
+</script>
+<script src="../assets/tree.js"></script>
+</body>
+</html>
