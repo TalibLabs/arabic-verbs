@@ -99,6 +99,14 @@ Content notes:
 - **`index.html` has inline CSS**: the `deep` and `pagenav` blocks in `assets/tree.css` (between
   `/* ==== name: … ==== end name ==== */` markers) are copied into it by `_work/specs/navbar_css.py <repo>`,
   which also refreshes the byte-identical copy. Edit those blocks in `tree.css`, then run it.
+- **Walk** (`assets/tree.js`, `walkBar`/`walkTo`): the path panel has السابق / التالي through every node in
+  build order (`all[]`, depth first), «ابدأ من أول الشجرة» before any selection, and «١ من ١٠٧». Once a node
+  is selected the panel is sticky (max 45vh, scrolls inside) and each step scrolls the node just below it.
+  `index.html` (own engine) doesn't have it.
+- **Contents page** (`docs/index.html`, rewritten 20 Dec 2026): one ordered path of 8 steps (المدخل, the six
+  جهات, الخاتمة); lesson pages are rows with `data-k="NN"`, tree branches are `.in-tree` rows into
+  `sarf.html#id`. `tree.js` stores `lm.visited` / `lm.last` in localStorage on each `docs/NN.html`; the page
+  ticks visited rows, fills finished steps and turns the main button into «تابع من حيث توقفت».
 - **Embed mode**: `?embed=1` hides the header and the bar (class `embed` on `<html>`, set in `<head>`).
 - **Deep trees**: below the third level, phones indent ~10px; a forms card under 250px wide drops to one
   column (container query); chips wrap between words. Line height stays 2.
