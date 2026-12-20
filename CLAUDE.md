@@ -30,7 +30,7 @@ The whole course PDF is `الصرف.pdf` (759 pages, 77 documents, not in git); 
 Doc 76 is the closing summary of the skill «مهارة تصنيف الأفعال»; docs 4–75 expand its six branches.
 
 - `docs/NN.html` = one page per course document (NN = document number); `docs/index.html` lists them.
-  Built so far: 01, 03, 04, 05, 06, 07, 08, 09–14, 71, 72 (reading order in that sequence, then `../index.html`). Each page sets `window.TREE` and loads `assets/tree.js` + `assets/tree.css`.
+  Built so far: 01, 02 (exercise, from `_work/specs/mkexercise.py`), 03, 04, 05, 06, 07, 08, 09–14, 71, 72 (reading order in that sequence, then `../index.html`). Each page sets `window.TREE` and loads `assets/tree.js` + `assets/tree.css`.
 - Lesson pages (09–14: one باب each, with its example verbs by category) are generated from `_work/data/NN.txt`
   (git-ignored; format documented at the top of the generator). They use `openAll: false`: only the main branches
   show on load, a share link opens just its own path, and a closed category's badge counts its verbs. Cards with

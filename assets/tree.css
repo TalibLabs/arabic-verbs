@@ -245,3 +245,17 @@ table.plain td:first-child { color: var(--accent-ink); font-weight: 600; }
 .node.has-forms.many { width: 640px; }
 .node.has-forms.many .chip { font-size: 21px; padding: 0 4px; }
 @media (max-width: 900px) { .node.has-forms.many { width: 100%; } }
+
+/* exercise pages: the PDF's table; «أخفِ الإجابات» hides the answer cells until a row is tapped */
+.extra.task .q { font-family: var(--forms); font-size: 22px; line-height: 2.1; }
+.drillbar { justify-content: flex-start; }
+table.drill tbody th { background: var(--n1); color: #fff; font-family: var(--forms); font-size: 21px; vertical-align: middle; }
+table.drill td { font-size: 17px; }
+table.drill .yes { color: var(--n3); font-weight: 700; }
+table.drill .no { color: #c0392b; font-weight: 700; }
+table.drill.hiding tbody tr { cursor: pointer; }
+table.drill.hiding tbody tr:not(.shown) td.ans { color: transparent; background: var(--grp-bg); }
+table.drill.hiding tbody tr:not(.shown) td.ans span { color: transparent; }
+table.drill.hiding tbody tr:not(.shown) td.ans::after { content: '؟'; color: var(--muted); position: absolute; inset-inline-start: 50%; }
+table.drill td.ans { position: relative; }
+table.drill.hiding tbody tr.shown td.ans { background: #fff; }

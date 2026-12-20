@@ -15,7 +15,7 @@ An inventory of the course PDF, made to choose what to build next. The PDF is no
 ## مدخل (pp. 1–11)
 
 - Doc 1, p. 3–4: الكلمة (اسم، حرف معنى، فعل): ما يدخل في علم الصرف وما لا يدخل فيه. Type: tree.
-- Doc 2, p. 6–7: درّب نفسك على معرفة ما يدخل في علم الصرف وما لا يدخل فيه. Type: exercise.
+- Doc 2, p. 6–8: درّب نفسك على معرفة ما يدخل في علم الصرف وما لا يدخل فيه. Type: exercise.
 - Doc 3, p. 10–11: خريطة التصور الكلي لعلم الصرف (تعريفه، العمليات الصرفية). Type: tree.
 
 ## المهارة الأولى: مهارة تصنيف الأفعال
@@ -83,6 +83,8 @@ The six sections are the six branches of doc 76, which closes the skill as its s
 
 ## Questions for the professor (kept as printed until answered)
 
+- Doc 2, p. 8, row «ليس»: the reason reads «أنه فعل غير متصرف (جامد)», without the لـ that every
+  other row has («لأنه …»). Kept as printed.
 - Doc 5, p. 17, table row «اِجتَمَعَ»: the تاء column reads «تَجتَمِع» with no final damma, while
   the other three مضارع forms have it («أَجتَمِعُ، نَجتَمِعُ، يَجتَمِعُ»). Probably a dropped mark.
 - Doc 6: the definition of الصحيح reads «من أحرف العلة: (ا، و، ي)» on p. 19 and «من أحرف العلة
