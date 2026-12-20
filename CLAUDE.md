@@ -40,7 +40,7 @@ The whole course PDF is `الصرف.pdf` (759 pages, 77 documents, not in git); 
 Doc 76 is the closing summary of the skill «مهارة تصنيف الأفعال»; docs 4–75 expand its six branches.
 
 - `docs/NN.html` = one page per course document (NN = document number); `docs/index.html` lists them.
-  Built so far: 01, 02 (exercise, from `_work/specs/mkexercise.py`), 03, 04, 05, 06, 07, 08, 09–14, 71, 72 (reading order in that sequence, then `../index.html`). Each page sets `window.TREE` and loads `assets/tree.js` + `assets/tree.css`.
+  Built so far: 01, 03, 04, 05, 06, 07, 08, 09–14, 71, 72 (reading order in that sequence, then `../index.html`). Each page sets `window.TREE` and loads `assets/tree.js` + `assets/tree.css`.
 - Lesson pages (09–14: one باب each, with its example verbs by category) are generated from `_work/data/NN.txt`
   (git-ignored; format documented at the top of the generator). They use `openAll: false`: only the main branches
   show on load, a share link opens just its own path, and a closed category's badge counts its verbs. Cards with
@@ -107,8 +107,8 @@ Content notes:
   scroll and errors. It must print `clean`.
 - **lm.edu.sa brand** (read from its stylesheet `/assets/styles-*.css`, 20 Dec 2026): light theme
   `--brand: oklch(52% .09 180)` ≈ `#127a6b`, `--accent-orange: oklch(72% .18 55)` ≈ `#f77f00`,
-  `--brand-soft` ≈ `#d0ece5`, font IBM Plex Sans Arabic (already our fallback). Not applied: white on
-  `#f77f00` is ~2.6:1, below AA, so the accent needs the owner's decision.
+  `--brand-soft` ≈ `#d0ece5`, font IBM Plex Sans Arabic (already our fallback). Applied 20 Dec 2026 at the owner's
+  request («do the best for the colors»): see the colour rule below.
 
 ## Features (current)
 
@@ -137,11 +137,13 @@ Content notes:
 - **RTL everywhere**: `<html lang="ar" dir="rtl">`; the title and the search box are right-aligned.
   The owner pointed out an early left-aligned header as a bug.
 - **Light theme only**: the host website is light. Dark mode was deliberately removed.
-- **Colours come from the PDF and the لسان مبين identity**: deep teal ramp `--n1 #005d59`,
-  `--n2 #006f6a`, `--n3 #00807a` (root darkest), and burnt-orange accent `--accent #b34312` for
-  connectors, forms cards and the active path. Connector lines are a soft orange `--line #cfa48e`,
-  like the PDF's arrows. The main `h1` title uses `--n1`. The site's real CSS couldn't be
-  fetched; if the owner gives the exact brand codes, swap the tokens in `:root`.
+- **Colours come from lm.edu.sa's own stylesheet** (20 Dec 2026): `--n3 #127a6b` is the site's
+  `--brand`; `--n2 #006457` and `--n1 #004f44` (root darkest) step down at the same hue 180. The accent
+  keeps the site's orange hue but deeper, `--accent #c15000` (white on it 4.76:1), with `--accent-ink
+  #9e3f00` for orange text and `--line #e2aa7c` for connectors. The site's exact `#f77f00` fails AA
+  under white text, so don't use it for anything that carries text. Every text pair passes AA; the
+  values were derived in OKLCH and checked by script. `:root` in `assets/tree.css` and in `index.html`
+  must stay in step.
 - **Forms (verbs with full diacritics) must be large and fully visible**: chip font 22px with
   line-height 2. On phones there are fewer columns, and long entries (the six أبواب) get one per
   row. Never let the marks get clipped.
@@ -208,5 +210,6 @@ Take screenshots and actually look at the connectors and the path highlight.
 - 2026-12-20: Started `http.server` on a fixed port (8765) that was already taken, and the browser loaded another app's page. Pick a free port (bind to port 0) and `curl` the title before testing.
 - 2026-12-20: Split page images into text lines with an absolute ink threshold; diacritics bridge the gaps, so neighbouring lines merged and some were skipped. Split at ink-density valleys (smoothed row density < 22% of the peak), and check that consecutive crops join up.
 - 2026-12-20: Swept the course PDF page by page, building one page per وثيقة (docs 1–14, 53, …) and heading for all 77. The owner wants **one مشجرة العلم**: a single tree, «حاوية العلم», that holds the whole science (root علم الصرف, every branch in its one place) with moderate examples, not a 700-page transcription. Use the وثائق as sources for nodes; don't mirror them as pages. Exercises and long verb lists are not branches.
+- 2026-12-20: The owner had the exercise page (doc 02) deleted, and the contents page's «قيد الإعداد» sections now point into `sarf.html`. Don't rebuild exercise pages or per-document pages for docs 15–77.
 - 2026-12-20: Read a contact sheet right to left, as if it were Arabic, and cropped p. 349 for a passage on p. 348. ImageMagick `montage` lays tiles out left to right: tile 1 is top-left. Label the tiles (`montage -label %f`) before cropping.
 - 2026-12-20: Checked a CSS change and saw old styles: Chrome served a cached `assets/tree.css` even with a `?t=` on the page URL. Reload the CSS file itself with `ignoreCache: true`, or query `getComputedStyle` to confirm the new rule applies.
