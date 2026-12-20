@@ -77,6 +77,8 @@
 .subs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
 .subs li.done { background: var(--grp-bg); border-color: var(--grp-bd); }
 .subs li a { position: relative; z-index: 1; color: var(--n1); text-decoration: none; }
+.subs li a + a, .subs li .sep { margin-inline-start: 2px; }
+.subs li.done a { text-decoration: underline; text-decoration-color: var(--grp-bd); text-underline-offset: 4px; }
 .subs li a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .tag.part { background: #fff6d8; color: #7a5a00; }
 .subs li { font-size: 13px; padding: 3px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); color: var(--ink); }
@@ -96,7 +98,7 @@
   <header class="intro">
     <h1>مهارة تصنيف الأفعال</h1>
     <p class="lead">تُصنَّف الأفعال في علم الصرف من ست جهات. لكل جهةٍ هنا مشجرةٌ تفاعلية بتعريفاتها وأمثلتها، وتجمعها كلَّها المشجرة الجامعة.</p>
-    <div class="progress"><span class="bar" aria-hidden="true"><i style="width: 58%"></i></span><span>أُنجزت ثلاثة أقسام كاملة وبعض الرابع</span></div>
+    <div class="progress"><span class="bar" aria-hidden="true"><i style="width: 62%"></i></span><span>أُنجزت ثلاثة أقسام كاملة وبعض الرابع، ومعه الأبواب الستة بأمثلتها</span></div>
   </header>
 
   <section class="summary" aria-labelledby="h-sum">
@@ -146,6 +148,9 @@
           <h3><a href="07.html">من حيث التجرد والزيادة</a></h3>
           <ul class="subs" aria-label="موضوعات هذا القسم">
             <li class="done"><a href="08.html">أبواب الفعل الثلاثي المجرد</a></li>
+            <li class="done">أبوابه الستة، كلٌّ بأمثلته:
+              <a href="09.html">فَعَلَ يَفعُلُ</a>، <a href="10.html">فَعَلَ يَفعِلُ</a>، <a href="11.html">فَعَلَ يَفعَلُ</a>،
+              <a href="12.html">فَعِلَ يَفعَلُ</a>، <a href="13.html">فَعُلَ يَفعُلُ</a>، <a href="14.html">فَعِلَ يَفعِلُ</a></li>
             <li>الاشتراك بين أبواب الثلاثي المجرد</li>
             <li>وسائل العلماء في ضبط عين الثلاثي المجرد</li>
             <li>الفعل الرباعي المجرد</li>

@@ -30,7 +30,11 @@ The whole course PDF is `الصرف.pdf` (759 pages, 77 documents, not in git); 
 Doc 76 is the closing summary of the skill «مهارة تصنيف الأفعال»; docs 4–75 expand its six branches.
 
 - `docs/NN.html` = one page per course document (NN = document number); `docs/index.html` lists them.
-  Built so far: 01, 03, 04, 05, 06, 07, 08, 71, 72 (reading order in that sequence, then `../index.html`). Each page sets `window.TREE` and loads `assets/tree.js` + `assets/tree.css`.
+  Built so far: 01, 03, 04, 05, 06, 07, 08, 09–14, 71, 72 (reading order in that sequence, then `../index.html`). Each page sets `window.TREE` and loads `assets/tree.js` + `assets/tree.css`.
+- Lesson pages (09–14: one باب each, with its example verbs by category) are generated from `_work/data/NN.txt`
+  (git-ignored; format documented at the top of the generator). They use `openAll: false`: only the main branches
+  show on load, a share link opens just its own path, and a closed category's badge counts its verbs. Cards with
+  more than 24 forms get the wide four-column `.many` layout.
 - The engine in `assets/` is generalised from `index.html`. **`index.html` keeps its own inline copy
   on purpose**, so its `#nX` links never change; don't move it onto the shared engine without a
   redirect map from old IDs.
@@ -171,3 +175,4 @@ Take screenshots and actually look at the connectors and the path highlight.
 ## Don't try next time
 
 - 2026-12-20: Started `http.server` on a fixed port (8765) that was already taken, and the browser loaded another app's page. Pick a free port (bind to port 0) and `curl` the title before testing.
+- 2026-12-20: Split page images into text lines with an absolute ink threshold; diacritics bridge the gaps, so neighbouring lines merged and some were skipped. Split at ink-density valleys (smoothed row density < 22% of the peak), and check that consecutive crops join up.
