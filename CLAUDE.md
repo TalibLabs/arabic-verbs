@@ -89,6 +89,27 @@ Content notes:
   node 36, form index 1). **Inserting or reordering nodes changes the IDs and breaks shared
   links.** If the data must change, consider stable explicit IDs and keep the old ones working.
 
+## Site-wide UI (20 Dec 2026)
+
+- **Bottom bar** (`.pagenav`) on every page, fixed in thumb reach on phones and floating centred from
+  900px up: lesson pages get السابق · الفهرس · التالي, the three hubs (`sarf.html`, `docs/index.html`,
+  `index.html`) get tabs with the current one filled. `_work/specs/navbar.py <repo>` rewrites it on every
+  page (idempotent, keeps the prev/next order) and adds the embed snippet to `<head>`; `mkpage.py` and
+  `mkexercise.py` call it after writing a page. The owner rejected the old thin top links as too small.
+- **`index.html` has inline CSS**: the `deep` and `pagenav` blocks in `assets/tree.css` (between
+  `/* ==== name: … ==== end name ==== */` markers) are copied into it by `_work/specs/navbar_css.py <repo>`,
+  which also refreshes the byte-identical copy. Edit those blocks in `tree.css`, then run it.
+- **Embed mode**: `?embed=1` hides the header and the bar (class `embed` on `<html>`, set in `<head>`).
+- **Deep trees**: below the third level, phones indent ~10px; a forms card under 250px wide drops to one
+  column (container query); chips wrap between words. Line height stays 2.
+- **Layout audit**: `_work/specs/audit.js`, run with Chrome DevTools `evaluate_script` from any page of the
+  local server: 20 pages × 7 widths (360–1366), all branches open; reports text outside its box, horizontal
+  scroll and errors. It must print `clean`.
+- **lm.edu.sa brand** (read from its stylesheet `/assets/styles-*.css`, 20 Dec 2026): light theme
+  `--brand: oklch(52% .09 180)` ≈ `#127a6b`, `--accent-orange: oklch(72% .18 55)` ≈ `#f77f00`,
+  `--brand-soft` ≈ `#d0ece5`, font IBM Plex Sans Arabic (already our fallback). Not applied: white on
+  `#f77f00` is ~2.6:1, below AA, so the accent needs the owner's decision.
+
 ## Features (current)
 
 - Horizontal tree reading right to left (root on the right, children to the left). On screens up
