@@ -222,6 +222,41 @@
       d.appendChild(document.createTextNode(n.d));
       crumb.appendChild(d);
     }
+    crumb.appendChild(walkBar(n));
+  }
+
+  /* walk: السابق / التالي through every node in reading order (root first, depth first) */
+  function walkTo(n) {
+    for (var p = n.parent; p; p = p.parent) toggle(p, true);
+    if (n.hasKids) toggle(n, true);
+    select(n);
+    writeHash();
+    setTimeout(function () {
+      n.btn.focus({ preventScroll: true });
+      n.btn.scrollIntoView({ block: 'nearest', inline: 'center' });
+      /* the path panel is sticky: bring the node just below it */
+      var below = document.getElementById('crumb').getBoundingClientRect().bottom;
+      window.scrollBy({ top: n.btn.getBoundingClientRect().top - below - 16, behavior: 'smooth' });
+    }, 40);
+  }
+  function walkBtn(dir, target) {
+    var b = mk('button', 'ctl wk wk-' + dir);
+    b.type = 'button';
+    b.appendChild(mk('span', 'wk-dir', dir === 'next' ? 'التالي' : 'السابق'));
+    b.appendChild(mk('span', 'wk-ttl', plain(target.t)));
+    b.title = (dir === 'next' ? 'التالي: ' : 'السابق: ') + plain(target.t);
+    b.addEventListener('click', function () { walkTo(target); });
+    return b;
+  }
+  function walkBar(n) {
+    var i = all.indexOf(n), bar = mk('div', 'walk');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'التنقل بين الفروع بالترتيب');
+    if (i > 0) bar.appendChild(walkBtn('prev', all[i - 1])); else bar.appendChild(mk('span', 'wk-gap'));
+    bar.appendChild(mk('span', 'wk-pos', ar(i + 1) + ' من ' + ar(all.length)));
+    if (i < all.length - 1) bar.appendChild(walkBtn('next', all[i + 1]));
+    else bar.appendChild(mk('span', 'wk-end', 'انتهت الشجرة'));
+    return bar;
   }
 
   /* links: #id opens and selects a node; #id.2 also selects its third form */
@@ -263,6 +298,25 @@
 
   tree.appendChild(build(DATA, null, 0));
   all[0].btn.tabIndex = 0;
+  try {                                       /* remember the lesson for «تابع من حيث توقفت» on the contents page */
+    var lm = /\/docs\/(\d\d)\.html$/.exec(location.pathname);
+    if (lm) {
+      var seen = JSON.parse(localStorage.getItem('lm.visited') || '{}');
+      seen[lm[1]] = 1;
+      localStorage.setItem('lm.visited', JSON.stringify(seen));
+      var h1 = document.querySelector('h1');
+      localStorage.setItem('lm.last', JSON.stringify({ f: lm[1] + '.html', t: h1 ? h1.textContent : '' }));
+    }
+  } catch (e) {}
+  (function () {                              /* before any selection: one clear way in */
+    var crumb = document.getElementById('crumb'), start = mk('button', 'ctl wk wk-start');
+    start.type = 'button';
+    start.appendChild(mk('span', 'wk-dir', 'ابدأ من أول الشجرة'));
+    start.appendChild(mk('span', 'wk-ttl', 'وانتقل بين فروعها بالترتيب'));
+    start.addEventListener('click', function () { walkTo(all[0]); });
+    var bar = mk('div', 'walk'); bar.appendChild(start);
+    crumb.appendChild(bar);
+  })();
 
   /* accent overlay on the vertical spine, from the parent's junction to each on-path child */
   function updateHL() {
