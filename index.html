@@ -534,6 +534,7 @@ html.embed body:has(.pagenav) .toast { bottom: 24px; }
     }
     renderCrumb(path, chipEl ? chipEl.textContent : null);
     updateHL();
+    walkUpdate();
   }
 
   function renderCrumb(path, chipText) {
@@ -603,6 +604,64 @@ html.embed body:has(.pagenav) .toast { bottom: 24px; }
 
   tree.appendChild(build(DATA, null, 0));
   all[0].btn.tabIndex = 0;
+  /* ==== walk: the bottom bar's السابق / التالي go through the tree in reading order
+     (root first, depth first); at either end they lead to the neighbouring lesson page.
+     Shared by assets/tree.js and index.html; copied by _work/specs/walk_sync.py ==== */
+  var WK = null;                              /* the bar comes after this script in the page: find it when needed */
+  function wkBar() {
+    if (WK) return WK;
+    var nav = document.querySelector('.pagenav');
+    if (!nav) return null;
+    function page(a) {
+      if (!a || !a.getAttribute('href')) return null;
+      var t = a.querySelector('.pn-ttl');
+      return { href: a.getAttribute('href'), t: t ? t.textContent : '' };
+    }
+    WK = { nav: nav, prevPage: page(nav.querySelector('.pn-prev')), nextPage: page(nav.querySelector('.pn-next')) };
+    return WK;
+  }
+  var WK_ICON = {
+    prev: '<svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    next: '<svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+  };
+  function wkText(n) { return String(n.t).replace(/[\[\]{}]/g, ''); }
+  function wkEsc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function walkTo(n) {
+    for (var p = n.parent; p; p = p.parent) toggle(p, true);
+    if (n.kids && n.kids.length) toggle(n, true);
+    select(n);
+    writeHash();
+    updateHL();
+    setTimeout(function () {
+      n.btn.focus({ preventScroll: true });
+      n.btn.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+    }, 40);
+  }
+  function wkSide(dir, label, title, target, href) {
+    var old = WK.nav.querySelector('.pn-' + dir);
+    var el = document.createElement(target || href ? (href ? 'a' : 'button') : 'span');
+    el.className = 'pn pn-' + dir + (target || href ? '' : ' off');
+    if (!target && !href) { el.setAttribute('aria-hidden', 'true'); old.replaceWith(el); return; }
+    if (href) { el.href = href; el.rel = dir; } else el.type = 'button';
+    el.title = label + ': ' + title;
+    var txt = '<span class="pn-txt"><span class="pn-dir">' + wkEsc(label) + '</span><span class="pn-ttl">' + wkEsc(title) + '</span></span>';
+    el.innerHTML = dir === 'prev' ? WK_ICON.prev + txt : txt + WK_ICON.next;
+    if (target) el.addEventListener('click', function () { walkTo(target); });
+    old.replaceWith(el);
+  }
+  function walkUpdate() {
+    if (!wkBar()) return;
+    var i = selected ? all.indexOf(selected) : -1;
+    if (i > 0) wkSide('prev', 'السابق', wkText(all[i - 1]), all[i - 1]);
+    else if (WK.prevPage) wkSide('prev', 'الدرس السابق', WK.prevPage.t, null, WK.prevPage.href);
+    else wkSide('prev');
+    if (i < 0) wkSide('next', 'ابدأ', wkText(all[0]), all[0]);
+    else if (i < all.length - 1) wkSide('next', 'التالي', wkText(all[i + 1]), all[i + 1]);
+    else if (WK.nextPage) wkSide('next', 'الدرس التالي', WK.nextPage.t, null, WK.nextPage.href);
+    else wkSide('next');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', walkUpdate); else walkUpdate();
+  /* ==== end walk ==== */
 
   /* accent overlay on the vertical spine, from the parent's junction to each on-path child */
   function updateHL() {
@@ -753,10 +812,10 @@ html.embed body:has(.pagenav) .toast { bottom: 24px; }
 
 })();
 </script>
-<nav class="pagenav tabs" aria-label="أقسام الموقع">
-  <a class="pn pn-tab" href="sarf.html"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12h-4M13 6v12M13 6h-3M13 18h-3M13 12h-3"/><circle cx="19" cy="12" r="2"/><circle cx="7" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>مشجرة العلم</span></a>
-  <a class="pn pn-tab" href="docs/index.html"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="18" r="1.3"/></svg><span>الفهرس</span></a>
-  <a class="pn pn-tab" href="index.html" aria-current="page"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>تصنيف الأفعال</span></a>
+<nav class="pagenav" aria-label="التنقل بين الصفحات">
+  <span class="pn pn-prev off" aria-hidden="true"></span>
+  <a class="pn pn-home" href="docs/index.html"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6M6 10v9h4v-5h4v5h4v-9"/></svg><span>الفهرس</span></a>
+  <span class="pn pn-next off" aria-hidden="true"></span>
 </nav>
 </body>
 </html>

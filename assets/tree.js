@@ -189,6 +189,7 @@
     }
     renderCrumb(path, chipEl ? chipEl.textContent : null);
     updateHL();
+    walkUpdate();
   }
 
   function renderCrumb(path, chipText) {
@@ -222,41 +223,6 @@
       d.appendChild(document.createTextNode(n.d));
       crumb.appendChild(d);
     }
-    crumb.appendChild(walkBar(n));
-  }
-
-  /* walk: السابق / التالي through every node in reading order (root first, depth first) */
-  function walkTo(n) {
-    for (var p = n.parent; p; p = p.parent) toggle(p, true);
-    if (n.hasKids) toggle(n, true);
-    select(n);
-    writeHash();
-    setTimeout(function () {
-      n.btn.focus({ preventScroll: true });
-      n.btn.scrollIntoView({ block: 'nearest', inline: 'center' });
-      /* the path panel is sticky: bring the node just below it */
-      var below = document.getElementById('crumb').getBoundingClientRect().bottom;
-      window.scrollBy({ top: n.btn.getBoundingClientRect().top - below - 16, behavior: 'smooth' });
-    }, 40);
-  }
-  function walkBtn(dir, target) {
-    var b = mk('button', 'ctl wk wk-' + dir);
-    b.type = 'button';
-    b.appendChild(mk('span', 'wk-dir', dir === 'next' ? 'التالي' : 'السابق'));
-    b.appendChild(mk('span', 'wk-ttl', plain(target.t)));
-    b.title = (dir === 'next' ? 'التالي: ' : 'السابق: ') + plain(target.t);
-    b.addEventListener('click', function () { walkTo(target); });
-    return b;
-  }
-  function walkBar(n) {
-    var i = all.indexOf(n), bar = mk('div', 'walk');
-    bar.setAttribute('role', 'group');
-    bar.setAttribute('aria-label', 'التنقل بين الفروع بالترتيب');
-    if (i > 0) bar.appendChild(walkBtn('prev', all[i - 1])); else bar.appendChild(mk('span', 'wk-gap'));
-    bar.appendChild(mk('span', 'wk-pos', ar(i + 1) + ' من ' + ar(all.length)));
-    if (i < all.length - 1) bar.appendChild(walkBtn('next', all[i + 1]));
-    else bar.appendChild(mk('span', 'wk-end', 'انتهت الشجرة'));
-    return bar;
   }
 
   /* links: #id opens and selects a node; #id.2 also selects its third form */
@@ -298,25 +264,64 @@
 
   tree.appendChild(build(DATA, null, 0));
   all[0].btn.tabIndex = 0;
-  try {                                       /* remember the lesson for «تابع من حيث توقفت» on the contents page */
-    var lm = /\/docs\/(\d\d)\.html$/.exec(location.pathname);
-    if (lm) {
-      var seen = JSON.parse(localStorage.getItem('lm.visited') || '{}');
-      seen[lm[1]] = 1;
-      localStorage.setItem('lm.visited', JSON.stringify(seen));
-      var h1 = document.querySelector('h1');
-      localStorage.setItem('lm.last', JSON.stringify({ f: lm[1] + '.html', t: h1 ? h1.textContent : '' }));
+  /* ==== walk: the bottom bar's السابق / التالي go through the tree in reading order
+     (root first, depth first); at either end they lead to the neighbouring lesson page.
+     Shared by assets/tree.js and index.html; copied by _work/specs/walk_sync.py ==== */
+  var WK = null;                              /* the bar comes after this script in the page: find it when needed */
+  function wkBar() {
+    if (WK) return WK;
+    var nav = document.querySelector('.pagenav');
+    if (!nav) return null;
+    function page(a) {
+      if (!a || !a.getAttribute('href')) return null;
+      var t = a.querySelector('.pn-ttl');
+      return { href: a.getAttribute('href'), t: t ? t.textContent : '' };
     }
-  } catch (e) {}
-  (function () {                              /* before any selection: one clear way in */
-    var crumb = document.getElementById('crumb'), start = mk('button', 'ctl wk wk-start');
-    start.type = 'button';
-    start.appendChild(mk('span', 'wk-dir', 'ابدأ من أول الشجرة'));
-    start.appendChild(mk('span', 'wk-ttl', 'وانتقل بين فروعها بالترتيب'));
-    start.addEventListener('click', function () { walkTo(all[0]); });
-    var bar = mk('div', 'walk'); bar.appendChild(start);
-    crumb.appendChild(bar);
-  })();
+    WK = { nav: nav, prevPage: page(nav.querySelector('.pn-prev')), nextPage: page(nav.querySelector('.pn-next')) };
+    return WK;
+  }
+  var WK_ICON = {
+    prev: '<svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    next: '<svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+  };
+  function wkText(n) { return String(n.t).replace(/[\[\]{}]/g, ''); }
+  function wkEsc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function walkTo(n) {
+    for (var p = n.parent; p; p = p.parent) toggle(p, true);
+    if (n.kids && n.kids.length) toggle(n, true);
+    select(n);
+    writeHash();
+    updateHL();
+    setTimeout(function () {
+      n.btn.focus({ preventScroll: true });
+      n.btn.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+    }, 40);
+  }
+  function wkSide(dir, label, title, target, href) {
+    var old = WK.nav.querySelector('.pn-' + dir);
+    var el = document.createElement(target || href ? (href ? 'a' : 'button') : 'span');
+    el.className = 'pn pn-' + dir + (target || href ? '' : ' off');
+    if (!target && !href) { el.setAttribute('aria-hidden', 'true'); old.replaceWith(el); return; }
+    if (href) { el.href = href; el.rel = dir; } else el.type = 'button';
+    el.title = label + ': ' + title;
+    var txt = '<span class="pn-txt"><span class="pn-dir">' + wkEsc(label) + '</span><span class="pn-ttl">' + wkEsc(title) + '</span></span>';
+    el.innerHTML = dir === 'prev' ? WK_ICON.prev + txt : txt + WK_ICON.next;
+    if (target) el.addEventListener('click', function () { walkTo(target); });
+    old.replaceWith(el);
+  }
+  function walkUpdate() {
+    if (!wkBar()) return;
+    var i = selected ? all.indexOf(selected) : -1;
+    if (i > 0) wkSide('prev', 'السابق', wkText(all[i - 1]), all[i - 1]);
+    else if (WK.prevPage) wkSide('prev', 'الدرس السابق', WK.prevPage.t, null, WK.prevPage.href);
+    else wkSide('prev');
+    if (i < 0) wkSide('next', 'ابدأ', wkText(all[0]), all[0]);
+    else if (i < all.length - 1) wkSide('next', 'التالي', wkText(all[i + 1]), all[i + 1]);
+    else if (WK.nextPage) wkSide('next', 'الدرس التالي', WK.nextPage.t, null, WK.nextPage.href);
+    else wkSide('next');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', walkUpdate); else walkUpdate();
+  /* ==== end walk ==== */
 
   /* accent overlay on the vertical spine, from the parent's junction to each on-path child */
   function updateHL() {

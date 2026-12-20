@@ -330,25 +330,3 @@ html.embed body:has(.pagenav) .toast { bottom: 24px; }
 #q, #q::placeholder { text-overflow: ellipsis; }
 /* ==== end pagenav ==== */
 
-/* walk bar in the path panel: السابق / التالي through the tree in reading order */
-.crumb .walk { flex-basis: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch;
-  margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--border); }
-.crumb .wk { min-width: 0; height: auto; min-height: 46px; display: flex; flex-direction: column; justify-content: center; gap: 1px;
-  padding: 4px 12px; text-align: start; line-height: 1.35; border-radius: 10px; }
-.crumb .wk-next { text-align: end; align-items: flex-end; background: var(--n1); border-color: var(--n1); color: #fff; }
-.crumb .wk-next:hover { background: var(--n3); border-color: var(--n3); color: #fff; }
-.crumb .wk-next .wk-ttl { color: rgba(255, 255, 255, .82); }
-.crumb .wk-prev { align-items: flex-start; }
-.crumb .wk-dir { font-size: 14.5px; font-weight: 600; }
-.crumb .wk-ttl { max-width: 100%; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.crumb .wk-pos, .crumb .wk-end { align-self: center; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-.crumb .wk-end { text-align: end; }
-.crumb .walk:has(.wk-start) { grid-template-columns: 1fr; border-top: 0; padding-top: 0; }
-.crumb .wk-start { align-items: center; text-align: center; background: var(--n1); border-color: var(--n1); color: #fff; }
-.crumb .wk-start:hover { background: var(--n3); border-color: var(--n3); color: #fff; }
-.crumb .wk-start .wk-ttl { color: rgba(255, 255, 255, .82); }
-@media (max-width: 560px) { .crumb .wk-pos { font-size: 11.5px; } .crumb .wk { padding-inline: 9px; } }
-/* once something is selected, the path panel (definition + السابق/التالي) stays in view */
-.crumb:has(.wk-prev, .wk-next, .wk-end) { position: sticky; top: 8px; z-index: 20; max-height: 45vh; overflow-y: auto;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .08); }
-html.embed .crumb:has(.wk-prev, .wk-next, .wk-end) { top: 0; }

@@ -13,257 +13,165 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/tree.css">
 <style>
-/* the contents page as one path, first lesson to last, in the course's order */
-.page { max-width: 860px; gap: 26px; }
-
-/* opening: what this is, and one clear way in */
+/* home: two doors into the trees, then the lessons in the course's order */
+.page { max-width: 820px; gap: 30px; }
 .hero { display: grid; gap: 14px; }
-.hero h1 { margin: 0; font: 700 clamp(30px, 5.4vw, 44px)/1.3 var(--display); color: var(--n1); }
-.hero .lead { margin: 0; max-width: 60ch; font-size: 16px; line-height: 1.9; color: var(--muted); }
-.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-.btn {
-  display: inline-flex; flex-direction: column; justify-content: center; min-height: 54px; padding: 6px 20px;
-  border-radius: 14px; text-decoration: none; font: 600 16px/1.4 var(--ui); border: 1.5px solid var(--grp-bd);
-  background: var(--surface); color: var(--n1); transition: background .15s, border-color .15s, transform .15s;
+.hero h1 { margin: 0; font: 700 clamp(32px, 6vw, 48px)/1.3 var(--display); color: var(--n1); }
+.hero .lead { margin: 0; max-width: 58ch; font-size: 16.5px; line-height: 1.9; color: var(--muted); }
+.doors { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 6px; }
+.door {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 96px; padding: 16px 20px;
+  border-radius: 16px; text-decoration: none; background: var(--surface); border: 1.5px solid var(--grp-bd); color: var(--n1);
+  transition: background .15s, border-color .15s, transform .15s;
 }
-.btn small { font-size: 12.5px; font-weight: 500; color: var(--muted); max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.btn:hover { border-color: var(--n3); transform: translateY(-1px); }
-.btn.primary { background: var(--n1); border-color: var(--n1); color: #fff; }
-.btn.primary small { color: rgba(255, 255, 255, .82); }
-.btn.primary:hover { background: var(--n3); border-color: var(--n3); }
-.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.progress { display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--muted); }
-.progress .bar { flex: 0 1 200px; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
-.progress .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
-.progress[hidden] { display: none; }
+.door .d-t { font: 700 22px/1.4 var(--display); }
+.door .d-s { font-size: 14px; color: var(--muted); }
+.door::after { content: "←"; align-self: flex-end; margin-top: -26px; font-size: 20px; color: var(--accent); }
+.door:hover { border-color: var(--n3); transform: translateY(-1px); }
+.door.main { background: var(--n1); border-color: var(--n1); color: #fff; }
+.door.main .d-s { color: rgba(255, 255, 255, .85); }
+.door.main::after { color: #fff; }
+.door.main:hover { background: var(--n3); border-color: var(--n3); }
+.door:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-/* the path: a spine with one numbered stop per step */
-.path h2 { margin: 0 0 4px; font: 600 20px/1.4 var(--display); color: var(--n1); }
-.path .hint { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.step { position: relative; padding-inline-start: 56px; }
-.step:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 19px; top: 40px; bottom: -14px; border-inline-start: 2px solid var(--line); }
-.step .num {
-  position: absolute; inset-inline-start: 0; top: 12px; z-index: 1; width: 40px; height: 40px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; font: 600 17px var(--ui);
-  background: var(--surface); color: var(--n1); border: 2px solid var(--grp-bd);
-}
-.step.done .num { background: var(--n3); border-color: var(--n3); color: #fff; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px 10px; }
+.path h2 { margin: 0 0 12px; font: 600 20px/1.4 var(--display); color: var(--n1); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px 8px; }
 .kicker { display: block; font-size: 12.5px; font-weight: 600; color: var(--accent-ink); }
-.card h3 { margin: 0; font: 600 19px/1.5 var(--display); color: var(--ink); }
-.card > p { margin: 2px 0 8px; font-size: 14px; line-height: 1.8; color: var(--muted); }
-
-/* lessons inside a step: full-width rows, easy to tap */
+.card h3 { margin: 0; font: 600 18px/1.5 var(--display); color: var(--ink); }
+.card > p { margin: 2px 0 6px; font-size: 14px; line-height: 1.8; color: var(--muted); }
 .lessons { list-style: none; margin: 0; padding: 0; }
 .lessons li + li { border-top: 1px solid var(--border); }
-.ls {
-  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px;
-  min-height: 46px; padding: 6px 4px; color: var(--ink); text-decoration: none; border-radius: 8px;
-}
+.ls { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; padding: 6px 4px;
+  color: var(--n1); text-decoration: none; border-radius: 8px; }
+.ls::after { content: "←"; color: var(--accent); flex: none; }
 .ls:hover { background: var(--grp-bg); }
 .ls:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; }
 .ls .t { min-width: 0; line-height: 1.6; }
-.ls .mark { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--leaf-bd); position: relative; }
-.ls.seen .mark { background: var(--n3); border-color: var(--n3); }
-.ls.seen .mark::after { content: ""; position: absolute; inset-inline-start: 5px; top: 2px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.ls .go { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-.ls .go::after { content: " ←"; color: var(--accent); }
-.ls.in-tree .mark { border-style: dashed; }
-.ls.in-tree .go { color: var(--n3); }
-.ls.in-tree .go::before { content: "في مشجرة العلم"; }
-.ls.in-tree .go { font-size: 0; }
-.ls.in-tree .go::before, .ls.in-tree .go::after { font-size: 12.5px; }
-.babs { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 2px 36px 10px 4px; }
+.babs { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0 4px 10px; }
 .babs a { font: 400 19px/1.7 var(--form); color: var(--n1); text-decoration: none; border-bottom: 1px solid var(--grp-bd); }
 .babs a:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
-.babs a.seen { color: var(--n3); }
-.babs a.seen::before { content: "✓ "; font: 600 13px var(--ui); color: var(--n3); }
-
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--leaf-bd); display: inline-block; }
-.legend i.dash { border-style: dashed; }
-.legend i.full { background: var(--n3); border-color: var(--n3); }
 
 @media (max-width: 600px) {
-  .step { padding-inline-start: 46px; }
-  .step .num { width: 34px; height: 34px; font-size: 15px; top: 13px; }
-  .step:not(:last-child)::after { inset-inline-start: 16px; top: 40px; }
-  .card { padding: 12px 12px 8px; }
-  .ls .go { display: none; }
-  .ls { grid-template-columns: 22px minmax(0, 1fr); }
-  .babs { padding-inline-start: 4px; padding-inline-end: 32px; }
-  .btn { flex: 1 1 100%; }
+  .doors { grid-template-columns: 1fr; }
+  .door { min-height: 84px; }
+  .card { padding: 12px 12px 6px; }
 }
 </style>
 </head>
 <body>
 <main class="page">
   <header class="hero">
-    <h1>مشجرات علم الصرف</h1>
-    <p class="lead">تعلّم العلم خطوةً بعد خطوة: ابدأ بالمدخل، ثم تصنيف الأفعال من جهاته الست بالترتيب، ثم الخاتمة. وفي كل مشجرةٍ زرّا «السابق» و«التالي» يمرّان بفروعها من أولها إلى آخرها.</p>
-    <div class="cta">
-      <a class="btn primary" id="go-main" href="01.html">ابدأ من الدرس الأول<small id="go-sub">ما يدخل في علم الصرف وما لا يدخل فيه</small></a>
-      <a class="btn" href="../sarf.html">مشجرة العلم كاملة<small>العلم كله في شجرة واحدة</small></a>
-    </div>
-    <p class="progress" id="progress" hidden><span class="bar" aria-hidden="true"><i id="progress-bar"></i></span><span id="progress-txt"></span></p>
+    <h1>علم الصرف</h1>
+    <p class="lead">العلم كله في مشجرةٍ واحدة: افتحها من أولها، وانتقل بين فروعها بزرَّي «السابق» و«التالي» في أسفل الشاشة.</p>
+    <nav class="doors" aria-label="المشجرات">
+      <a class="door main" href="../sarf.html#sarf"><span class="d-t">العلم كاملًا</span><span class="d-s">من أوله إلى آخره، فرعًا بعد فرع</span></a>
+      <a class="door" href="../index.html"><span class="d-t">تصنيف الأفعال</span><span class="d-s">المشجرة الجامعة لجهاته الست</span></a>
+    </nav>
   </header>
 
   <section class="path" aria-labelledby="h-path">
-    <h2 id="h-path">الطريق من أوله إلى آخره</h2>
-    <p class="hint">ثماني خطوات بترتيب الوثائق. يُعلَّم كل درسٍ تزوره، فتعرف أين وقفت.</p>
+    <h2 id="h-path">الدروس بالترتيب</h2>
     <ol class="steps">
       <li class="step" data-step>
-        <span class="num" aria-hidden="true">١</span>
         <div class="card">
           <h3>المدخل إلى علم الصرف</h3>
           <p>ما يدخل في علم الصرف من الكلمات وما لا يدخل، ثم خريطته الكلية.</p>
           <ul class="lessons">
-            <li><a class="ls" data-k="01" href="01.html"><span class="mark" aria-hidden="true"></span><span class="t">ما يدخل في علم الصرف وما لا يدخل فيه من الكلمات</span><span class="go">افتح</span></a></li>
-            <li><a class="ls" data-k="03" href="03.html"><span class="mark" aria-hidden="true"></span><span class="t">خريطة التصور الكلي لعلم الصرف</span><span class="go">افتح</span></a></li>
+            <li><a class="ls" data-k="01" href="01.html"><span class="t">ما يدخل في علم الصرف وما لا يدخل فيه من الكلمات</span></a></li>
+            <li><a class="ls" data-k="03" href="03.html"><span class="t">خريطة التصور الكلي لعلم الصرف</span></a></li>
           </ul>
         </div>
       </li>
       <li class="step" data-step>
-        <span class="num" aria-hidden="true">٢</span>
         <div class="card">
           <span class="kicker">تصنيف الأفعال</span>
           <h3>من حيث التصرف والجمود</h3>
           <p>الجامد على صورة الماضي وعلى صورة الطلب، والمتصرف ناقصًا وتامًّا.</p>
           <ul class="lessons">
-            <li><a class="ls" data-k="04" href="04.html"><span class="mark" aria-hidden="true"></span><span class="t">التصرف والجمود</span><span class="go">افتح</span></a></li>
+            <li><a class="ls" data-k="04" href="04.html"><span class="t">التصرف والجمود</span></a></li>
           </ul>
         </div>
       </li>
       <li class="step" data-step>
-        <span class="num" aria-hidden="true">٣</span>
         <div class="card">
           <span class="kicker">تصنيف الأفعال</span>
           <h3>من حيث المضيّ والمضارعة والطلب</h3>
           <p>الماضي والمضارع والطلب بتعريفاتها وعلاماتها، وجدول ينقل الماضي إلى المضارع والطلب.</p>
           <ul class="lessons">
-            <li><a class="ls" data-k="05" href="05.html"><span class="mark" aria-hidden="true"></span><span class="t">المضيّ والمضارعة والطلب</span><span class="go">افتح</span></a></li>
+            <li><a class="ls" data-k="05" href="05.html"><span class="t">المضيّ والمضارعة والطلب</span></a></li>
           </ul>
         </div>
       </li>
       <li class="step" data-step>
-        <span class="num" aria-hidden="true">٤</span>
         <div class="card">
           <span class="kicker">تصنيف الأفعال</span>
           <h3>من حيث الصحة والاعتلال</h3>
           <p>الصحيح بأقسامه الثلاثة، والمعتل بأقسامه الخمسة.</p>
           <ul class="lessons">
-            <li><a class="ls" data-k="06" href="06.html"><span class="mark" aria-hidden="true"></span><span class="t">الصحة والاعتلال</span><span class="go">افتح</span></a></li>
+            <li><a class="ls" data-k="06" href="06.html"><span class="t">الصحة والاعتلال</span></a></li>
           </ul>
         </div>
       </li>
       <li class="step" data-step>
-        <span class="num" aria-hidden="true">٥</span>
         <div class="card">
           <span class="kicker">تصنيف الأفعال</span>
           <h3>من حيث التجرد والزيادة</h3>
           <p>المجرد والمزيد من الثلاثي والرباعي، وأبواب الثلاثي المجرد الستة بأمثلتها، والأبنية الملحقة.</p>
           <ul class="lessons">
-            <li><a class="ls" data-k="07" href="07.html"><span class="mark" aria-hidden="true"></span><span class="t">التجرد والزيادة: الصورة الكلية</span><span class="go">افتح</span></a></li>
-            <li><a class="ls" data-k="08" href="08.html"><span class="mark" aria-hidden="true"></span><span class="t">أبواب الفعل الثلاثي المجرد</span><span class="go">افتح</span></a>
+            <li><a class="ls" data-k="07" href="07.html"><span class="t">التجرد والزيادة: الصورة الكلية</span></a></li>
+            <li><a class="ls" data-k="08" href="08.html"><span class="t">أبواب الفعل الثلاثي المجرد</span></a>
               <div class="babs" aria-label="الأبواب الستة">
                 <a data-k="09" href="09.html">فَعَلَ يَفعُلُ</a><a data-k="10" href="10.html">فَعَلَ يَفعِلُ</a><a data-k="11" href="11.html">فَعَلَ يَفعَلُ</a>
                 <a data-k="12" href="12.html">فَعِلَ يَفعَلُ</a><a data-k="13" href="13.html">فَعُلَ يَفعُلُ</a><a data-k="14" href="14.html">فَعِلَ يَفعِلُ</a>
               </div></li>
-            <li><a class="ls in-tree" href="../sarf.html#ishtirak"><span class="mark" aria-hidden="true"></span><span class="t">الاشتراك بين أبواب الثلاثي المجرد</span><span class="go">افتح</span></a></li>
-            <li><a class="ls" data-k="53" href="53.html"><span class="mark" aria-hidden="true"></span><span class="t">وسائل العلماء في ضبط عين الفعل الثلاثي المجرد</span><span class="go">افتح</span></a></li>
-            <li><a class="ls in-tree" href="../sarf.html#mj4"><span class="mark" aria-hidden="true"></span><span class="t">الفعل الرباعي المجرد</span><span class="go">افتح</span></a></li>
-            <li><a class="ls in-tree" href="../sarf.html#mz3"><span class="mark" aria-hidden="true"></span><span class="t">الفعل الثلاثي المزيد</span><span class="go">افتح</span></a></li>
-            <li><a class="ls in-tree" href="../sarf.html#mz4"><span class="mark" aria-hidden="true"></span><span class="t">الفعل الرباعي المزيد</span><span class="go">افتح</span></a></li>
-            <li><a class="ls" data-k="71" href="71.html"><span class="mark" aria-hidden="true"></span><span class="t">أبنية الأفعال الملحقة</span><span class="go">افتح</span></a></li>
-            <li><a class="ls" data-k="72" href="72.html"><span class="mark" aria-hidden="true"></span><span class="t">خريطة كلية لتصنيف التجرد والزيادة</span><span class="go">افتح</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#ishtirak"><span class="t">الاشتراك بين أبواب الثلاثي المجرد</span></a></li>
+            <li><a class="ls" data-k="53" href="53.html"><span class="t">وسائل العلماء في ضبط عين الفعل الثلاثي المجرد</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#mj4"><span class="t">الفعل الرباعي المجرد</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#mz3"><span class="t">الفعل الثلاثي المزيد</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#mz4"><span class="t">الفعل الرباعي المزيد</span></a></li>
+            <li><a class="ls" data-k="71" href="71.html"><span class="t">أبنية الأفعال الملحقة</span></a></li>
+            <li><a class="ls" data-k="72" href="72.html"><span class="t">خريطة كلية لتصنيف التجرد والزيادة</span></a></li>
           </ul>
         </div>
       </li>
       <li class="step" data-step>
-        <span class="num" aria-hidden="true">٦</span>
         <div class="card">
           <span class="kicker">تصنيف الأفعال</span>
           <h3>من حيث اللزوم والتعدي</h3>
           <p>اللازم والمتعدي وأقسامه، وطرق التفريق بينهما.</p>
           <ul class="lessons">
-            <li><a class="ls in-tree" href="../sarf.html#yusaf"><span class="mark" aria-hidden="true"></span><span class="t">ما يوصف بالتعدي أو اللزوم</span><span class="go">افتح</span></a></li>
-            <li><a class="ls in-tree" href="../sarf.html#mutaaddi"><span class="mark" aria-hidden="true"></span><span class="t">أقسام الفعل المتعدي</span><span class="go">افتح</span></a></li>
-            <li><a class="ls in-tree" href="../sarf.html#tafriq"><span class="mark" aria-hidden="true"></span><span class="t">طرق التفريق بين اللازم والمتعدي</span><span class="go">افتح</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#yusaf"><span class="t">ما يوصف بالتعدي أو اللزوم</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#mutaaddi"><span class="t">أقسام الفعل المتعدي</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#tafriq"><span class="t">طرق التفريق بين اللازم والمتعدي</span></a></li>
           </ul>
         </div>
       </li>
       <li class="step" data-step>
-        <span class="num" aria-hidden="true">٧</span>
         <div class="card">
           <span class="kicker">تصنيف الأفعال</span>
           <h3>من حيث البناء للفاعل والبناء لغيره</h3>
           <p>المبني للفاعل والمبني لغير الفاعل، وما ينوب عن الفاعل، وقاعدة البناء.</p>
           <ul class="lessons">
-            <li><a class="ls in-tree" href="../sarf.html#mabni-ghayr"><span class="mark" aria-hidden="true"></span><span class="t">بناء الأفعال لغير الفاعل</span><span class="go">افتح</span></a></li>
-            <li><a class="ls in-tree" href="../sarf.html#qaida"><span class="mark" aria-hidden="true"></span><span class="t">قاعدة البناء لغير الفاعل</span><span class="go">افتح</span></a></li>
-            <li><a class="ls in-tree" href="../sarf.html#amr-mabni"><span class="mark" aria-hidden="true"></span><span class="t">الأمر بالفعل المبني لغير الفاعل</span><span class="go">افتح</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#mabni-ghayr"><span class="t">بناء الأفعال لغير الفاعل</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#qaida"><span class="t">قاعدة البناء لغير الفاعل</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#amr-mabni"><span class="t">الأمر بالفعل المبني لغير الفاعل</span></a></li>
           </ul>
         </div>
       </li>
       <li class="step" data-step>
-        <span class="num" aria-hidden="true">٨</span>
         <div class="card">
           <h3>الخاتمة</h3>
           <p>اتفاق الأفعال في الصورة واختلافها في الحقيقة، ثم الخلاصة الجامعة للتصنيف كله.</p>
           <ul class="lessons">
-            <li><a class="ls in-tree" href="../sarf.html#ittifaq"><span class="mark" aria-hidden="true"></span><span class="t">ظاهرة اتفاق الأفعال في الصورة واختلافها في الحقيقة</span><span class="go">افتح</span></a></li>
-            <li><a class="ls" data-k="76" href="../index.html"><span class="mark" aria-hidden="true"></span><span class="t">الخلاصة الجامعة: المشجرة الجامعة لتصنيف الأفعال</span><span class="go">افتح</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#ittifaq"><span class="t">ظاهرة اتفاق الأفعال في الصورة واختلافها في الحقيقة</span></a></li>
+            <li><a class="ls" data-k="76" href="../index.html"><span class="t">الخلاصة الجامعة: المشجرة الجامعة لتصنيف الأفعال</span></a></li>
           </ul>
         </div>
       </li>
     </ol>
   </section>
 
-  <p class="legend" aria-label="مفتاح العلامات">
-    <span><i aria-hidden="true"></i>درس في صفحته</span>
-    <span><i class="dash" aria-hidden="true"></i>فرع في مشجرة العلم</span>
-    <span><i class="full" aria-hidden="true"></i>زرته</span>
-  </p>
 </main>
-<script>
-/* mark visited lessons (recorded by assets/tree.js on each lesson page) and offer «تابع من حيث توقفت» */
-(function () {
-  var seen = {}, last = null;
-  try { seen = JSON.parse(localStorage.getItem('lm.visited') || '{}'); last = JSON.parse(localStorage.getItem('lm.last') || 'null'); } catch (e) {}
-  var lessons = document.querySelectorAll('[data-k]'), total = 0, done = 0;
-  for (var i = 0; i < lessons.length; i++) {
-    var a = lessons[i];
-    if (a.dataset.k === '76') continue;            /* the summary tree keeps its own engine and records nothing */
-    total++;
-    if (seen[a.dataset.k]) { a.classList.add('seen'); done++; a.setAttribute('aria-label', a.textContent.trim() + ' (زرته)'); }
-  }
-  var steps = document.querySelectorAll('[data-step]');
-  for (var j = 0; j < steps.length; j++) {
-    var own = steps[j].querySelectorAll('[data-k]:not([data-k="76"])');
-    var all = own.length > 0;
-    for (var k = 0; k < own.length; k++) if (!seen[own[k].dataset.k]) all = false;
-    if (all) steps[j].classList.add('done');
-  }
-  if (done > 0) {
-    var p = document.getElementById('progress');
-    p.hidden = false;
-    document.getElementById('progress-bar').style.width = Math.round(100 * done / total) + '%';
-    document.getElementById('progress-txt').textContent = 'زرت ' + done.toLocaleString('ar-EG') + ' من ' + total.toLocaleString('ar-EG') + ' درسًا';
-  }
-  if (last && /^\d\d\.html$/.test(last.f)) {
-    var go = document.getElementById('go-main');
-    go.firstChild.nodeValue = 'تابع من حيث توقفت';
-    go.href = last.f;
-    document.getElementById('go-sub').textContent = last.t;
-  }
-})();
-</script>
-<nav class="pagenav tabs" aria-label="أقسام الموقع">
-  <a class="pn pn-tab" href="../sarf.html"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12h-4M13 6v12M13 6h-3M13 18h-3M13 12h-3"/><circle cx="19" cy="12" r="2"/><circle cx="7" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>مشجرة العلم</span></a>
-  <a class="pn pn-tab" href="../docs/index.html" aria-current="page"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="18" r="1.3"/></svg><span>الفهرس</span></a>
-  <a class="pn pn-tab" href="../index.html"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>تصنيف الأفعال</span></a>
-</nav>
 </body>
 </html>
