@@ -91,22 +91,22 @@ Content notes:
 
 ## Site-wide UI (20 Dec 2026)
 
-- **Bottom bar** (`.pagenav`) on every page, fixed in thumb reach on phones and floating centred from
-  900px up: lesson pages get السابق · الفهرس · التالي, the three hubs (`sarf.html`, `docs/index.html`,
-  `index.html`) get tabs with the current one filled. `_work/specs/navbar.py <repo>` rewrites it on every
-  page (idempotent, keeps the prev/next order) and adds the embed snippet to `<head>`; `mkpage.py` and
-  `mkexercise.py` call it after writing a page. The owner rejected the old thin top links as too small.
+- **Bottom bar** (`.pagenav`): one bar on every tree page, السابق · الفهرس · التالي, in thumb reach on
+  phones and floating centred from 900px up. The owner rejected thin top links, hub tabs (مشجرة العلم /
+  الفهرس / تصنيف الأفعال) and a walk bar inside the path panel; keep just this bar. `_work/specs/navbar.py <repo>`
+  writes it (lessons: prev/next pages; `sarf.html`, `index.html`: no pages; `docs/index.html`: no bar) and
+  adds the embed snippet to `<head>`; `mkpage.py` / `mkexercise.py` call it.
+- **Walk** (`_work/specs/walk_snippet.js`, copied into `assets/tree.js` and `index.html` by
+  `_work/specs/walk_sync.py <repo>`): the engine turns the bar's السابق / التالي into buttons that step through
+  every node in build order (`all[]`, depth first); before any selection التالي reads «ابدأ». At the tree's
+  ends they become links to the lesson page the bar was written with («الدرس السابق / التالي»). The bar is
+  after the script in the page, so it is looked up lazily (`wkBar()`) and first drawn on DOMContentLoaded.
 - **`index.html` has inline CSS**: the `deep` and `pagenav` blocks in `assets/tree.css` (between
   `/* ==== name: … ==== end name ==== */` markers) are copied into it by `_work/specs/navbar_css.py <repo>`,
   which also refreshes the byte-identical copy. Edit those blocks in `tree.css`, then run it.
-- **Walk** (`assets/tree.js`, `walkBar`/`walkTo`): the path panel has السابق / التالي through every node in
-  build order (`all[]`, depth first), «ابدأ من أول الشجرة» before any selection, and «١ من ١٠٧». Once a node
-  is selected the panel is sticky (max 45vh, scrolls inside) and each step scrolls the node just below it.
-  `index.html` (own engine) doesn't have it.
-- **Contents page** (`docs/index.html`, rewritten 20 Dec 2026): one ordered path of 8 steps (المدخل, the six
-  جهات, الخاتمة); lesson pages are rows with `data-k="NN"`, tree branches are `.in-tree` rows into
-  `sarf.html#id`. `tree.js` stores `lm.visited` / `lm.last` in localStorage on each `docs/NN.html`; the page
-  ticks visited rows, fills finished steps and turns the main button into «تابع من حيث توقفت».
+- **Home page** (`docs/index.html`): two doors, «العلم كاملًا» (`../sarf.html#sarf`, the tree from its root)
+  and «تصنيف الأفعال» (`../index.html`, its own page), then the lessons in course order as plain rows. The
+  owner asked for no ticks, circles, progress or visit memory here.
 - **Embed mode**: `?embed=1` hides the header and the bar (class `embed` on `<html>`, set in `<head>`).
 - **Deep trees**: below the third level, phones indent ~10px; a forms card under 250px wide drops to one
   column (container query); chips wrap between words. Line height stays 2.
