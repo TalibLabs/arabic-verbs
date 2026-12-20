@@ -259,3 +259,15 @@ table.drill.hiding tbody tr:not(.shown) td.ans span { color: transparent; }
 table.drill.hiding tbody tr:not(.shown) td.ans::after { content: '؟'; color: var(--muted); position: absolute; inset-inline-start: 50%; }
 table.drill td.ans { position: relative; }
 table.drill.hiding tbody tr.shown td.ans { background: #fff; }
+
+/* deep trees (sarf.html runs ten levels): never clip a form.
+   A chip wraps between words instead of overflowing; a narrow card drops to one column;
+   on phones, levels below the third indent less so deep cards keep their width. */
+.chip { white-space: normal; text-wrap: balance; }
+.node.has-forms { container-type: inline-size; }
+@container (max-width: 250px) { .chips { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+  .kids .kids .kids { margin-inline-start: 4px; }
+  .kids .kids .kids .kid { padding-inline-start: 10px; }
+  .kids .kids .kids .kid::before { width: 10px; }
+}
