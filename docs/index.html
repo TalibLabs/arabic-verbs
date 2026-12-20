@@ -5,227 +5,261 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>فهرس المشجرات</title>
-<meta name="description" content="فهرس المشجرات التفاعلية لمهارة تصنيف الأفعال في علم الصرف: الأقسام الستة ومشجرتها الجامعة.">
+<meta name="description" content="مشجرات علم الصرف التفاعلية بالترتيب: المدخل، ثم تصنيف الأفعال من جهاته الست، ثم الخاتمة.">
 <meta name="theme-color" content="#004f44">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23005d59'/%3E%3Cpath d='M44 32H34M34 18v28M34 18h-8M34 46h-8M34 32h-8' stroke='%23e3b9a3' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='5' fill='%23fff'/%3E%3Ccircle cx='22' cy='18' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='32' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='46' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23004f44'/%3E%3Cpath d='M44 32H34M34 18v28M34 18h-8M34 46h-8M34 32h-8' stroke='%23f0c099' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='5' fill='%23fff'/%3E%3Ccircle cx='22' cy='18' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='32' r='4' fill='%23fff'/%3E%3Ccircle cx='22' cy='46' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/tree.css">
 <style>
-/* course map: one vertical spine (the tree's connector colour) with a numbered stop per section */
-.page { max-width: 980px; gap: 28px; }
-.intro { display: flex; flex-direction: column; gap: 10px; }
-.intro h1 { font-size: clamp(30px, 5vw, 42px); }
-.intro .lead { font-size: 15.5px; }
-.progress { display: flex; align-items: center; gap: 12px; font: 500 14px var(--ui); color: var(--muted); }
-.progress .bar { flex: 0 1 220px; height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
-.progress .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+/* the contents page as one path, first lesson to last, in the course's order */
+.page { max-width: 860px; gap: 26px; }
 
-/* the summary tree, featured */
-.summary {
-  display: grid; gap: 16px; padding: 24px 26px; border-radius: 18px; color: #fff;
-  background: linear-gradient(135deg, var(--n1), var(--n3));
+/* opening: what this is, and one clear way in */
+.hero { display: grid; gap: 14px; }
+.hero h1 { margin: 0; font: 700 clamp(30px, 5.4vw, 44px)/1.3 var(--display); color: var(--n1); }
+.hero .lead { margin: 0; max-width: 60ch; font-size: 16px; line-height: 1.9; color: var(--muted); }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.btn {
+  display: inline-flex; flex-direction: column; justify-content: center; min-height: 54px; padding: 6px 20px;
+  border-radius: 14px; text-decoration: none; font: 600 16px/1.4 var(--ui); border: 1.5px solid var(--grp-bd);
+  background: var(--surface); color: var(--n1); transition: background .15s, border-color .15s, transform .15s;
 }
-.summary h2 { margin: 0; font: 600 clamp(22px, 3.4vw, 28px)/1.35 var(--display); }
-.summary p { margin: 0; color: rgba(255, 255, 255, .9); max-width: 62ch; }
-.summary .go {
-  justify-self: start; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px;
-  border-radius: 12px; background: #fff; color: var(--n1); font: 600 16px var(--ui); text-decoration: none;
-  transition: transform .15s, box-shadow .15s;
-}
-.summary .go:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
-.branches { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.branches a {
-  display: inline-block; padding: 6px 12px; border-radius: 999px; font: 500 13.5px var(--ui); color: #fff;
-  text-decoration: none; border: 1px solid rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .08);
-}
-.branches a:hover { background: rgba(255, 255, 255, .2); }
-.summary :focus-visible { outline-color: #fff; }
+.btn small { font-size: 12.5px; font-weight: 500; color: var(--muted); max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn:hover { border-color: var(--n3); transform: translateY(-1px); }
+.btn.primary { background: var(--n1); border-color: var(--n1); color: #fff; }
+.btn.primary small { color: rgba(255, 255, 255, .82); }
+.btn.primary:hover { background: var(--n3); border-color: var(--n3); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.progress { display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--muted); }
+.progress .bar { flex: 0 1 200px; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.progress .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.progress[hidden] { display: none; }
 
-/* groups and the spine */
-.group h2 { margin: 0 0 14px; font: 600 22px/1.4 var(--display); color: var(--n1); }
-.map { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 14px; }
-/* spine: one segment from each stop's circle down to the next one (gap 14px + circle centre 30px) */
-.stop:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 19px; top: 30px; bottom: -44px; border-inline-start: 2px solid var(--line); }
-.stop { position: relative; padding-inline-start: 58px; }
-.stop::before { content: ""; position: absolute; inset-inline-start: 40px; top: 29px; width: 18px; border-top: 2px solid var(--line); }
-.stop .num {
-  position: absolute; inset-inline-start: 0; top: 10px; width: 40px; height: 40px; border-radius: 50%;
+/* the path: a spine with one numbered stop per step */
+.path h2 { margin: 0 0 4px; font: 600 20px/1.4 var(--display); color: var(--n1); }
+.path .hint { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.step { position: relative; padding-inline-start: 56px; }
+.step:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 19px; top: 40px; bottom: -14px; border-inline-start: 2px solid var(--line); }
+.step .num {
+  position: absolute; inset-inline-start: 0; top: 12px; z-index: 1; width: 40px; height: 40px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; font: 600 17px var(--ui);
-  background: var(--n3); color: #fff; box-shadow: 0 0 0 4px var(--bg);
+  background: var(--surface); color: var(--n1); border: 2px solid var(--grp-bd);
 }
-.stop.soon .num { background: var(--surface); color: var(--muted); border: 2px solid var(--leaf-bd); }
-.stop .num { z-index: 1; }
-.stop.soon .card h3 { color: #3d5754; }
-
-.card {
-  position: relative; display: grid; gap: 8px; background: var(--surface); border: 1.5px solid var(--border);
-  border-radius: 14px; padding: 16px 18px;
-}
-.stop.ready .card { border-color: var(--grp-bd); transition: border-color .15s, box-shadow .15s, transform .15s; }
-.stop.ready .card:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(0, 0, 0, .08); transform: translateY(-1px); }
+.step.done .num { background: var(--n3); border-color: var(--n3); color: #fff; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px 10px; }
+.kicker { display: block; font-size: 12.5px; font-weight: 600; color: var(--accent-ink); }
 .card h3 { margin: 0; font: 600 19px/1.5 var(--display); color: var(--ink); }
-.card h3 a { color: var(--n1); text-decoration: none; }
-/* the whole card is clickable through its title link */
-.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
-.card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
-.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13.5px; }
-.tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font: 600 12.5px/1.8 var(--ui); }
-.tag.ok { background: var(--grp-bg); color: var(--n1); }
-.tag.wait { background: var(--accent-soft); color: var(--accent-ink); }
-.meta a { position: relative; z-index: 1; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 4px; }
-.subs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
-.subs li.done { background: var(--grp-bg); border-color: var(--grp-bd); }
-.subs li a { position: relative; z-index: 1; color: var(--n1); text-decoration: none; }
-.subs li a + a, .subs li .sep { margin-inline-start: 2px; }
-.subs li.done a { text-decoration: underline; text-decoration-color: var(--grp-bd); text-underline-offset: 4px; }
-.subs li a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.tag.part { background: #fff6d8; color: #7a5a00; }
-.subs li { font-size: 13px; padding: 3px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); color: var(--ink); }
+.card > p { margin: 2px 0 8px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+
+/* lessons inside a step: full-width rows, easy to tap */
+.lessons { list-style: none; margin: 0; padding: 0; }
+.lessons li + li { border-top: 1px solid var(--border); }
+.ls {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  min-height: 46px; padding: 6px 4px; color: var(--ink); text-decoration: none; border-radius: 8px;
+}
+.ls:hover { background: var(--grp-bg); }
+.ls:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; }
+.ls .t { min-width: 0; line-height: 1.6; }
+.ls .mark { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--leaf-bd); position: relative; }
+.ls.seen .mark { background: var(--n3); border-color: var(--n3); }
+.ls.seen .mark::after { content: ""; position: absolute; inset-inline-start: 5px; top: 2px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ls .go { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.ls .go::after { content: " ←"; color: var(--accent); }
+.ls.in-tree .mark { border-style: dashed; }
+.ls.in-tree .go { color: var(--n3); }
+.ls.in-tree .go::before { content: "في مشجرة العلم"; }
+.ls.in-tree .go { font-size: 0; }
+.ls.in-tree .go::before, .ls.in-tree .go::after { font-size: 12.5px; }
+.babs { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 2px 36px 10px 4px; }
+.babs a { font: 400 19px/1.7 var(--form); color: var(--n1); text-decoration: none; border-bottom: 1px solid var(--grp-bd); }
+.babs a:hover { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.babs a.seen { color: var(--n3); }
+.babs a.seen::before { content: "✓ "; font: 600 13px var(--ui); color: var(--n3); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--leaf-bd); display: inline-block; }
+.legend i.dash { border-style: dashed; }
+.legend i.full { background: var(--n3); border-color: var(--n3); }
 
 @media (max-width: 600px) {
-  .summary { padding: 20px 18px; }
-  .stop { padding-inline-start: 50px; }
-  .stop .num { width: 34px; height: 34px; font-size: 15px; top: 12px; }
-  .stop:not(:last-child)::after { inset-inline-start: 16px; top: 29px; bottom: -43px; }
-  .stop::before { inset-inline-start: 34px; width: 16px; }
-  .card { padding: 14px; }
+  .step { padding-inline-start: 46px; }
+  .step .num { width: 34px; height: 34px; font-size: 15px; top: 13px; }
+  .step:not(:last-child)::after { inset-inline-start: 16px; top: 40px; }
+  .card { padding: 12px 12px 8px; }
+  .ls .go { display: none; }
+  .ls { grid-template-columns: 22px minmax(0, 1fr); }
+  .babs { padding-inline-start: 4px; padding-inline-end: 32px; }
+  .btn { flex: 1 1 100%; }
 }
 </style>
 </head>
 <body>
 <main class="page">
-  <header class="intro">
-    <h1>فهرس المشجرات</h1>
-    <p class="lead">مشجرة علم الصرف تجمع العلم كلَّه في شجرة واحدة، والمشجرة الجامعة تجمع تصنيف الأفعال من جهاته الست، ولكل جهةٍ بعدهما مشجرةٌ بتعريفاتها وأمثلتها.</p>
+  <header class="hero">
+    <h1>مشجرات علم الصرف</h1>
+    <p class="lead">تعلّم العلم خطوةً بعد خطوة: ابدأ بالمدخل، ثم تصنيف الأفعال من جهاته الست بالترتيب، ثم الخاتمة. وفي كل مشجرةٍ زرّا «السابق» و«التالي» يمرّان بفروعها من أولها إلى آخرها.</p>
+    <div class="cta">
+      <a class="btn primary" id="go-main" href="01.html">ابدأ من الدرس الأول<small id="go-sub">ما يدخل في علم الصرف وما لا يدخل فيه</small></a>
+      <a class="btn" href="../sarf.html">مشجرة العلم كاملة<small>العلم كله في شجرة واحدة</small></a>
+    </div>
+    <p class="progress" id="progress" hidden><span class="bar" aria-hidden="true"><i id="progress-bar"></i></span><span id="progress-txt"></span></p>
   </header>
 
-  <section class="summary" aria-labelledby="h-sarf">
-    <h2 id="h-sarf">مشجرة علم الصرف</h2>
-    <p>العلم كله في شجرة واحدة: فروعه الكبرى، وتعريف كل فرع، وأمثلة له من الوثائق. ابدأ منها، أو انتقل إلى أحد فروعها:</p>
-    <ul class="branches">
-      <li><a href="../sarf.html">المشجرة كاملة</a></li>
-      <li><a href="../sarf.html#kalima">ما يدخل فيه من الكلمات</a></li>
-      <li><a href="../sarf.html#afal">الأفعال المتصرفة</a></li>
-      <li><a href="../sarf.html#asma">الأسماء المتمكنة</a></li>
-      <li><a href="../sarf.html#amaliyyat">العمليات الصرفية</a></li>
-    </ul>
-  </section>
-
-  <section class="summary" aria-labelledby="h-sum">
-    <h2 id="h-sum">المشجرة الجامعة لتصنيف الأفعال</h2>
-    <p>الأقسام الستة في مشجرة واحدة، بفروعها وصيغها، مع بحث وروابط مباشرة لكل فرع. ابدأ منها لترى الصورة الكلية، أو انتقل إلى أحد فروعها:</p>
-    <ul class="branches">
-      <li><a href="../index.html#n2">التصرف والجمود</a></li>
-      <li><a href="../index.html#n7">المضارعة والطلب</a></li>
-      <li><a href="../index.html#n11">الصحة والاعتلال</a></li>
-      <li><a href="../index.html#n26">التجرد والزيادة</a></li>
-      <li><a href="../index.html#n45">التعدي واللزوم</a></li>
-      <li><a href="../index.html#n55">البناء للفاعل ولغيره</a></li>
-    </ul>
-    <a class="go" href="../index.html">افتح المشجرة الجامعة <span aria-hidden="true">←</span></a>
-  </section>
-
-  <section class="group" aria-labelledby="h-skill">
-    <h2 id="h-skill">أقسام المهارة</h2>
-    <ol class="map">
-      <li class="stop ready">
+  <section class="path" aria-labelledby="h-path">
+    <h2 id="h-path">الطريق من أوله إلى آخره</h2>
+    <p class="hint">ثماني خطوات بترتيب الوثائق. يُعلَّم كل درسٍ تزوره، فتعرف أين وقفت.</p>
+    <ol class="steps">
+      <li class="step" data-step>
         <span class="num" aria-hidden="true">١</span>
         <div class="card">
-          <h3><a href="04.html">من حيث التصرف والجمود</a></h3>
-          <p>الجامد على صورة الماضي وعلى صورة الطلب، والمتصرف ناقصًا وتامًّا، بأمثلة كل باب.</p>
-          <div class="meta"><span class="tag ok">جاهزة</span><a href="../index.html#n2">موضعها في المشجرة الجامعة</a></div>
+          <h3>المدخل إلى علم الصرف</h3>
+          <p>ما يدخل في علم الصرف من الكلمات وما لا يدخل، ثم خريطته الكلية.</p>
+          <ul class="lessons">
+            <li><a class="ls" data-k="01" href="01.html"><span class="mark" aria-hidden="true"></span><span class="t">ما يدخل في علم الصرف وما لا يدخل فيه من الكلمات</span><span class="go">افتح</span></a></li>
+            <li><a class="ls" data-k="03" href="03.html"><span class="mark" aria-hidden="true"></span><span class="t">خريطة التصور الكلي لعلم الصرف</span><span class="go">افتح</span></a></li>
+          </ul>
         </div>
       </li>
-      <li class="stop ready">
+      <li class="step" data-step>
         <span class="num" aria-hidden="true">٢</span>
         <div class="card">
-          <h3><a href="05.html">من حيث المضيّ والمضارعة والطلب</a></h3>
-          <p>تعريف الماضي والمضارع والطلب وأمثلتها وعلاماتها، وجدول ينقل طائفة من الأفعال الماضية إلى المضارع والطلب.</p>
-          <div class="meta"><span class="tag ok">جاهزة</span><a href="../index.html#n7">موضعها في المشجرة الجامعة</a></div>
+          <span class="kicker">تصنيف الأفعال</span>
+          <h3>من حيث التصرف والجمود</h3>
+          <p>الجامد على صورة الماضي وعلى صورة الطلب، والمتصرف ناقصًا وتامًّا.</p>
+          <ul class="lessons">
+            <li><a class="ls" data-k="04" href="04.html"><span class="mark" aria-hidden="true"></span><span class="t">التصرف والجمود</span><span class="go">افتح</span></a></li>
+          </ul>
         </div>
       </li>
-      <li class="stop ready">
+      <li class="step" data-step>
         <span class="num" aria-hidden="true">٣</span>
         <div class="card">
-          <h3><a href="06.html">من حيث الصحة والاعتلال</a></h3>
-          <p>الصحيح بأقسامه الثلاثة والمعتل بأقسامه الخمسة، مع تفصيلات في الألف والهمزة وحروف المد واللين.</p>
-          <div class="meta"><span class="tag ok">جاهزة</span><a href="../index.html#n11">موضعها في المشجرة الجامعة</a></div>
+          <span class="kicker">تصنيف الأفعال</span>
+          <h3>من حيث المضيّ والمضارعة والطلب</h3>
+          <p>الماضي والمضارع والطلب بتعريفاتها وعلاماتها، وجدول ينقل الماضي إلى المضارع والطلب.</p>
+          <ul class="lessons">
+            <li><a class="ls" data-k="05" href="05.html"><span class="mark" aria-hidden="true"></span><span class="t">المضيّ والمضارعة والطلب</span><span class="go">افتح</span></a></li>
+          </ul>
         </div>
       </li>
-      <li class="stop ready">
+      <li class="step" data-step>
         <span class="num" aria-hidden="true">٤</span>
         <div class="card">
-          <h3><a href="07.html">من حيث التجرد والزيادة</a></h3>
-          <ul class="subs" aria-label="موضوعات هذا القسم">
-            <li class="done"><a href="08.html">أبواب الفعل الثلاثي المجرد</a></li>
-            <li class="done">أبوابه الستة، كلٌّ بأمثلته:
-              <a href="09.html">فَعَلَ يَفعُلُ</a>، <a href="10.html">فَعَلَ يَفعِلُ</a>، <a href="11.html">فَعَلَ يَفعَلُ</a>،
-              <a href="12.html">فَعِلَ يَفعَلُ</a>، <a href="13.html">فَعُلَ يَفعُلُ</a>، <a href="14.html">فَعِلَ يَفعِلُ</a></li>
-            <li class="done"><a href="../sarf.html#ishtirak">الاشتراك بين أبواب الثلاثي المجرد</a></li>
-            <li class="done"><a href="53.html">وسائل العلماء في ضبط عين الثلاثي المجرد</a></li>
-            <li class="done"><a href="../sarf.html#mj4">الفعل الرباعي المجرد</a></li>
-            <li class="done"><a href="../sarf.html#mz3">أبواب الفعل الثلاثي المزيد</a></li>
-            <li class="done"><a href="../sarf.html#mz4">أبواب الفعل الرباعي المزيد</a></li>
-            <li class="done"><a href="71.html">أبنية الأفعال الملحقة</a></li>
-            <li class="done"><a href="72.html">خريطة كلية لهذا التصنيف</a></li>
+          <span class="kicker">تصنيف الأفعال</span>
+          <h3>من حيث الصحة والاعتلال</h3>
+          <p>الصحيح بأقسامه الثلاثة، والمعتل بأقسامه الخمسة.</p>
+          <ul class="lessons">
+            <li><a class="ls" data-k="06" href="06.html"><span class="mark" aria-hidden="true"></span><span class="t">الصحة والاعتلال</span><span class="go">افتح</span></a></li>
           </ul>
-          <div class="meta"><span class="tag ok">جاهزة</span><a href="../index.html#n26">موضعه في المشجرة الجامعة</a></div>
         </div>
       </li>
-      <li class="stop ready">
+      <li class="step" data-step>
         <span class="num" aria-hidden="true">٥</span>
         <div class="card">
-          <h3><a href="../sarf.html#c5">من حيث اللزوم والتعدي</a></h3>
-          <ul class="subs" aria-label="موضوعات هذا القسم">
-            <li class="done"><a href="../sarf.html#yusaf">اللزوم والتعدي في أبنية الأفعال</a></li>
-            <li class="done"><a href="../sarf.html#mutaaddi">أقسام الفعل المتعدي</a></li>
-            <li class="done"><a href="../sarf.html#tafriq">طرق التفريق بين اللازم والمتعدي</a></li>
+          <span class="kicker">تصنيف الأفعال</span>
+          <h3>من حيث التجرد والزيادة</h3>
+          <p>المجرد والمزيد من الثلاثي والرباعي، وأبواب الثلاثي المجرد الستة بأمثلتها، والأبنية الملحقة.</p>
+          <ul class="lessons">
+            <li><a class="ls" data-k="07" href="07.html"><span class="mark" aria-hidden="true"></span><span class="t">التجرد والزيادة: الصورة الكلية</span><span class="go">افتح</span></a></li>
+            <li><a class="ls" data-k="08" href="08.html"><span class="mark" aria-hidden="true"></span><span class="t">أبواب الفعل الثلاثي المجرد</span><span class="go">افتح</span></a>
+              <div class="babs" aria-label="الأبواب الستة">
+                <a data-k="09" href="09.html">فَعَلَ يَفعُلُ</a><a data-k="10" href="10.html">فَعَلَ يَفعِلُ</a><a data-k="11" href="11.html">فَعَلَ يَفعَلُ</a>
+                <a data-k="12" href="12.html">فَعِلَ يَفعَلُ</a><a data-k="13" href="13.html">فَعُلَ يَفعُلُ</a><a data-k="14" href="14.html">فَعِلَ يَفعِلُ</a>
+              </div></li>
+            <li><a class="ls in-tree" href="../sarf.html#ishtirak"><span class="mark" aria-hidden="true"></span><span class="t">الاشتراك بين أبواب الثلاثي المجرد</span><span class="go">افتح</span></a></li>
+            <li><a class="ls" data-k="53" href="53.html"><span class="mark" aria-hidden="true"></span><span class="t">وسائل العلماء في ضبط عين الفعل الثلاثي المجرد</span><span class="go">افتح</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#mj4"><span class="mark" aria-hidden="true"></span><span class="t">الفعل الرباعي المجرد</span><span class="go">افتح</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#mz3"><span class="mark" aria-hidden="true"></span><span class="t">الفعل الثلاثي المزيد</span><span class="go">افتح</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#mz4"><span class="mark" aria-hidden="true"></span><span class="t">الفعل الرباعي المزيد</span><span class="go">افتح</span></a></li>
+            <li><a class="ls" data-k="71" href="71.html"><span class="mark" aria-hidden="true"></span><span class="t">أبنية الأفعال الملحقة</span><span class="go">افتح</span></a></li>
+            <li><a class="ls" data-k="72" href="72.html"><span class="mark" aria-hidden="true"></span><span class="t">خريطة كلية لتصنيف التجرد والزيادة</span><span class="go">افتح</span></a></li>
           </ul>
-          <div class="meta"><span class="tag ok">في مشجرة العلم</span><a href="../index.html#n45">موضعه في المشجرة الجامعة</a></div>
         </div>
       </li>
-      <li class="stop ready">
+      <li class="step" data-step>
         <span class="num" aria-hidden="true">٦</span>
         <div class="card">
-          <h3><a href="../sarf.html#c6">من حيث البناء للفاعل والبناء لغيره</a></h3>
-          <ul class="subs" aria-label="موضوعات هذا القسم">
-            <li class="done"><a href="../sarf.html#mabni-ghayr">بناء الأفعال لغير الفاعل بأبنيتها المختلفة</a></li>
-            <li class="done"><a href="../sarf.html#qaida">نظرة جامعة لقاعدة البناء لغير الفاعل</a></li>
-            <li class="done"><a href="../sarf.html#amr-mabni">الأمر بالفعل المبني لغير الفاعل</a></li>
+          <span class="kicker">تصنيف الأفعال</span>
+          <h3>من حيث اللزوم والتعدي</h3>
+          <p>اللازم والمتعدي وأقسامه، وطرق التفريق بينهما.</p>
+          <ul class="lessons">
+            <li><a class="ls in-tree" href="../sarf.html#yusaf"><span class="mark" aria-hidden="true"></span><span class="t">ما يوصف بالتعدي أو اللزوم</span><span class="go">افتح</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#mutaaddi"><span class="mark" aria-hidden="true"></span><span class="t">أقسام الفعل المتعدي</span><span class="go">افتح</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#tafriq"><span class="mark" aria-hidden="true"></span><span class="t">طرق التفريق بين اللازم والمتعدي</span><span class="go">افتح</span></a></li>
           </ul>
-          <div class="meta"><span class="tag ok">في مشجرة العلم</span><a href="../index.html#n55">موضعه في المشجرة الجامعة</a></div>
+        </div>
+      </li>
+      <li class="step" data-step>
+        <span class="num" aria-hidden="true">٧</span>
+        <div class="card">
+          <span class="kicker">تصنيف الأفعال</span>
+          <h3>من حيث البناء للفاعل والبناء لغيره</h3>
+          <p>المبني للفاعل والمبني لغير الفاعل، وما ينوب عن الفاعل، وقاعدة البناء.</p>
+          <ul class="lessons">
+            <li><a class="ls in-tree" href="../sarf.html#mabni-ghayr"><span class="mark" aria-hidden="true"></span><span class="t">بناء الأفعال لغير الفاعل</span><span class="go">افتح</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#qaida"><span class="mark" aria-hidden="true"></span><span class="t">قاعدة البناء لغير الفاعل</span><span class="go">افتح</span></a></li>
+            <li><a class="ls in-tree" href="../sarf.html#amr-mabni"><span class="mark" aria-hidden="true"></span><span class="t">الأمر بالفعل المبني لغير الفاعل</span><span class="go">افتح</span></a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="step" data-step>
+        <span class="num" aria-hidden="true">٨</span>
+        <div class="card">
+          <h3>الخاتمة</h3>
+          <p>اتفاق الأفعال في الصورة واختلافها في الحقيقة، ثم الخلاصة الجامعة للتصنيف كله.</p>
+          <ul class="lessons">
+            <li><a class="ls in-tree" href="../sarf.html#ittifaq"><span class="mark" aria-hidden="true"></span><span class="t">ظاهرة اتفاق الأفعال في الصورة واختلافها في الحقيقة</span><span class="go">افتح</span></a></li>
+            <li><a class="ls" data-k="76" href="../index.html"><span class="mark" aria-hidden="true"></span><span class="t">الخلاصة الجامعة: المشجرة الجامعة لتصنيف الأفعال</span><span class="go">افتح</span></a></li>
+          </ul>
         </div>
       </li>
     </ol>
   </section>
 
-  <section class="group" aria-labelledby="h-more">
-    <h2 id="h-more">قبل المهارة وبعدها</h2>
-    <ol class="map">
-      <li class="stop ready">
-        <span class="num" aria-hidden="true">أ</span>
-        <div class="card">
-          <h3><a href="01.html">المدخل إلى علم الصرف</a></h3>
-          <ul class="subs" aria-label="موضوعات هذا القسم">
-            <li class="done"><a href="01.html">ما يدخل في علم الصرف وما لا يدخل فيه من الكلمات</a></li>
-            <li class="done"><a href="03.html">خريطة التصور الكلي لعلم الصرف</a></li>
-          </ul>
-          <div class="meta"><span class="tag ok">جاهزة</span></div>
-        </div>
-      </li>
-      <li class="stop ready">
-        <span class="num" aria-hidden="true">ب</span>
-        <div class="card">
-          <h3><a href="../sarf.html#ittifaq">ظاهرة اتفاق الأفعال في الصورة واختلافها في الحقيقة</a></h3>
-          <p>خاتمة جامعة للمهارة.</p>
-          <div class="meta"><span class="tag ok">في مشجرة العلم</span></div>
-        </div>
-      </li>
-    </ol>
-  </section>
+  <p class="legend" aria-label="مفتاح العلامات">
+    <span><i aria-hidden="true"></i>درس في صفحته</span>
+    <span><i class="dash" aria-hidden="true"></i>فرع في مشجرة العلم</span>
+    <span><i class="full" aria-hidden="true"></i>زرته</span>
+  </p>
 </main>
+<script>
+/* mark visited lessons (recorded by assets/tree.js on each lesson page) and offer «تابع من حيث توقفت» */
+(function () {
+  var seen = {}, last = null;
+  try { seen = JSON.parse(localStorage.getItem('lm.visited') || '{}'); last = JSON.parse(localStorage.getItem('lm.last') || 'null'); } catch (e) {}
+  var lessons = document.querySelectorAll('[data-k]'), total = 0, done = 0;
+  for (var i = 0; i < lessons.length; i++) {
+    var a = lessons[i];
+    if (a.dataset.k === '76') continue;            /* the summary tree keeps its own engine and records nothing */
+    total++;
+    if (seen[a.dataset.k]) { a.classList.add('seen'); done++; a.setAttribute('aria-label', a.textContent.trim() + ' (زرته)'); }
+  }
+  var steps = document.querySelectorAll('[data-step]');
+  for (var j = 0; j < steps.length; j++) {
+    var own = steps[j].querySelectorAll('[data-k]:not([data-k="76"])');
+    var all = own.length > 0;
+    for (var k = 0; k < own.length; k++) if (!seen[own[k].dataset.k]) all = false;
+    if (all) steps[j].classList.add('done');
+  }
+  if (done > 0) {
+    var p = document.getElementById('progress');
+    p.hidden = false;
+    document.getElementById('progress-bar').style.width = Math.round(100 * done / total) + '%';
+    document.getElementById('progress-txt').textContent = 'زرت ' + done.toLocaleString('ar-EG') + ' من ' + total.toLocaleString('ar-EG') + ' درسًا';
+  }
+  if (last && /^\d\d\.html$/.test(last.f)) {
+    var go = document.getElementById('go-main');
+    go.firstChild.nodeValue = 'تابع من حيث توقفت';
+    go.href = last.f;
+    document.getElementById('go-sub').textContent = last.t;
+  }
+})();
+</script>
 <nav class="pagenav tabs" aria-label="أقسام الموقع">
   <a class="pn pn-tab" href="../sarf.html"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12h-4M13 6v12M13 6h-3M13 18h-3M13 12h-3"/><circle cx="19" cy="12" r="2"/><circle cx="7" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>مشجرة العلم</span></a>
   <a class="pn pn-tab" href="../docs/index.html" aria-current="page"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="18" r="1.3"/></svg><span>الفهرس</span></a>
