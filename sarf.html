@@ -15,18 +15,13 @@
 <body>
 <div class="page">
   <header>
-    <nav class="sitenav" aria-label="التنقل بين المشجرات">
-      <a href="docs/index.html">فهرس المشجرات</a>
-      <span class="sp"></span>
-      <a href="index.html">المشجرة الجامعة لتصنيف الأفعال ←</a>
-    </nav>
     <h1>مشجرة علم الصرف</h1>
     <p class="lead">العلم كله في شجرة واحدة: اضغط على أي فرع لفتحه، وعلى أي عقدة عليها نقطة لقراءة تعريفها في لوحة المسار.<span class="hide-narrow"> <kbd>↑</kbd> <kbd>↓</kbd> بين العقد، و<kbd>←</kbd> للفتح، و<kbd>→</kbd> للصعود، و<kbd>/</kbd> للبحث.</span></p>
   </header>
 
   <div class="bar" role="toolbar" aria-label="أدوات المشجرة">
     <div class="grow">
-      <input id="q" type="search" dir="rtl" lang="ar" placeholder="ابحث عن مصطلح أو فعل، مثل: أجوف" aria-label="بحث في المشجرة" autocomplete="off">
+      <input id="q" type="search" dir="rtl" lang="ar" placeholder="ابحث، مثل: أجوف" aria-label="بحث في المشجرة" autocomplete="off">
     </div>
     <button class="ctl" id="btn-focus" type="button" aria-pressed="true">وضع التركيز</button>
     <button class="ctl" id="btn-main" type="button">الفروع الرئيسة</button>
@@ -256,5 +251,10 @@ window.TREE = {
 };
 </script>
 <script src="assets/tree.js"></script>
+<nav class="pagenav tabs" aria-label="أقسام الموقع">
+  <a class="pn pn-tab" href="sarf.html" aria-current="page"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12h-4M13 6v12M13 6h-3M13 18h-3M13 12h-3"/><circle cx="19" cy="12" r="2"/><circle cx="7" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>مشجرة العلم</span></a>
+  <a class="pn pn-tab" href="docs/index.html"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="18" r="1.3"/></svg><span>الفهرس</span></a>
+  <a class="pn pn-tab" href="index.html"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>تصنيف الأفعال</span></a>
+</nav>
 </body>
 </html>

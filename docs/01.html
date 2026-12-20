@@ -15,11 +15,6 @@
 <body>
 <div class="page">
   <header>
-    <nav class="sitenav" aria-label="التنقل بين المشجرات">
-      <a href="index.html">فهرس المشجرات</a>
-      <span class="sp"></span>
-      <a href="02.html" rel="next">التالي: درب نفسك على ما يدخل في علم الصرف ←</a>
-    </nav>
     <h1>ما يدخل في علم الصرف وما لا يدخل فيه من الكلمات</h1>
     <p class="lead">اضغط على أي عقدة لفتح فروعها، وعلى أي عقدة عليها نقطة لقراءة تعريفها في لوحة المسار. وتحت كل قسم بيانُ دخوله في علم الصرف أو خروجه عنه.<span class="hide-narrow"> <kbd>↑</kbd> <kbd>↓</kbd> بين العقد، و<kbd>←</kbd> للفتح، و<kbd>→</kbd> للصعود، و<kbd>/</kbd> للبحث.</span></p>
   </header>
@@ -93,5 +88,10 @@ window.TREE = {
 };
 </script>
 <script src="../assets/tree.js"></script>
+<nav class="pagenav" aria-label="التنقل بين الصفحات">
+  <span class="pn pn-prev off" aria-hidden="true"></span>
+  <a class="pn pn-home" href="index.html"><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6M6 10v9h4v-5h4v5h4v-9"/></svg><span>الفهرس</span></a>
+  <a class="pn pn-next" href="02.html" rel="next" title="التالي: درب نفسك على ما يدخل في علم الصرف"><span class="pn-txt"><span class="pn-dir">التالي</span><span class="pn-ttl">درب نفسك على ما يدخل في علم الصرف</span></span><svg class="pn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+</nav>
 </body>
 </html>

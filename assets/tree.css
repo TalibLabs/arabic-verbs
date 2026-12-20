@@ -260,7 +260,7 @@ table.drill.hiding tbody tr:not(.shown) td.ans::after { content: '؟'; color: va
 table.drill td.ans { position: relative; }
 table.drill.hiding tbody tr.shown td.ans { background: #fff; }
 
-/* deep trees (sarf.html runs ten levels): never clip a form.
+/* ==== deep: deep trees (sarf.html runs ten levels): never clip a form.
    A chip wraps between words instead of overflowing; a narrow card drops to one column;
    on phones, levels below the third indent less so deep cards keep their width. */
 .chip { white-space: normal; text-wrap: balance; }
@@ -271,3 +271,56 @@ table.drill.hiding tbody tr.shown td.ans { background: #fff; }
   .kids .kids .kids .kid { padding-inline-start: 10px; }
   .kids .kids .kids .kid::before { width: 10px; }
 }
+/* ==== end deep ==== */
+
+/* ==== pagenav: bottom navigation bar (synced into index.html by _work/specs/navbar_css.py) ==== */
+.pagenav {
+  position: fixed; z-index: 40; inset-inline: 0; bottom: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: stretch;
+  padding: 8px max(10px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border); box-shadow: 0 -6px 20px rgba(0, 45, 42, .07);
+  font-family: var(--ui);
+}
+.pagenav.tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pn {
+  min-width: 0; min-height: 50px; display: flex; align-items: center; gap: 10px; padding: 6px 14px;
+  border: 1px solid var(--grp-bd); border-radius: 12px; background: var(--grp-bg); color: var(--n1);
+  text-decoration: none; transition: background .15s, border-color .15s, color .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.pn:hover { border-color: var(--n3); background: #fff; }
+.pn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pn:active { transform: translateY(1px); }
+.pn-ic { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pn-next { justify-content: flex-end; text-align: end; }
+.pn-txt { min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.pn-dir { font-size: 15px; font-weight: 600; }
+.pn-ttl { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pn-home { justify-content: center; gap: 8px; padding-inline: 18px; background: var(--n1); border-color: var(--n1); color: #fff; font-size: 15px; font-weight: 600; }
+.pn-home:hover { background: var(--n3); border-color: var(--n3); color: #fff; }
+.pn.off { visibility: hidden; }
+.pn-tab { flex-direction: column; justify-content: center; gap: 3px; padding: 6px 8px; text-align: center; font-size: 13.5px; font-weight: 600; }
+.pn-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pn-tab[aria-current="page"] { background: var(--n1); border-color: var(--n1); color: #fff; }
+body:has(.pagenav) .page { padding-bottom: 92px; }
+body:has(.pagenav) .toast { bottom: 96px; }
+@media (min-width: 900px) {
+  .pagenav { inset-inline: auto; left: 50%; transform: translateX(-50%); bottom: 16px; width: min(820px, calc(100% - 40px));
+    border: 1px solid var(--border); border-radius: 18px; padding: 8px; box-shadow: 0 10px 30px rgba(0, 45, 42, .14); }
+  .pagenav.tabs { width: min(560px, calc(100% - 40px)); }
+  .pn-tab { flex-direction: row; gap: 8px; }
+  body:has(.pagenav) .page { padding-bottom: 110px; }
+}
+@media (max-width: 560px) {
+  .pn { padding-inline: 10px; gap: 6px; }
+  .pn-ttl { display: none; }
+  .pn-home { padding-inline: 14px; }
+}
+@media (max-width: 360px) {
+  .pn-home span { display: none; }
+}
+@media print { .pagenav { display: none; } }
+/* a long search placeholder ends in «…» instead of being cut */
+#q, #q::placeholder { text-overflow: ellipsis; }
+/* ==== end pagenav ==== */
