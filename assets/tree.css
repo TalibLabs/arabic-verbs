@@ -250,7 +250,7 @@ table.plain td:first-child { color: var(--accent-ink); font-weight: 600; }
 .extra.task .q { font-family: var(--forms); font-size: 22px; line-height: 2.1; }
 .drillbar { justify-content: flex-start; }
 table.drill tbody th { background: var(--n1); color: #fff; font-family: var(--forms); font-size: 21px; vertical-align: middle; }
-table.drill td { font-size: 17px; }
+table.drill td { font-size: 17px; padding: 6px 14px; }
 table.drill .yes { color: var(--n3); font-weight: 700; }
 table.drill .no { color: #c0392b; font-weight: 700; }
 table.drill.hiding tbody tr { cursor: pointer; }
