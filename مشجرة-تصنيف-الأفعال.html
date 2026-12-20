@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.classList.add('embed')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مشجرة الأفعال</title>
@@ -204,6 +205,8 @@ button.ctl:disabled { opacity: .45; cursor: default; }
 
 
 
+
+
 /* ==== deep: deep trees (sarf.html runs ten levels): never clip a form.
    A chip wraps between words instead of overflowing; a narrow card drops to one column;
    on phones, levels below the third indent less so deep cards keep their width. */
@@ -265,6 +268,11 @@ body:has(.pagenav) .toast { bottom: 96px; }
   .pn-home span { display: none; }
 }
 @media print { .pagenav { display: none; } }
+/* ?embed=1 (iframe on another site): only the toolbar, the path panel and the tree */
+html.embed body { padding: 8px; }
+html.embed .page > header, html.embed .pagenav { display: none; }
+html.embed body:has(.pagenav) .page { padding-bottom: 0; }
+html.embed body:has(.pagenav) .toast { bottom: 24px; }
 /* a long search placeholder ends in «…» instead of being cut */
 #q, #q::placeholder { text-overflow: ellipsis; }
 /* ==== end pagenav ==== */

@@ -321,6 +321,11 @@ body:has(.pagenav) .toast { bottom: 96px; }
   .pn-home span { display: none; }
 }
 @media print { .pagenav { display: none; } }
+/* ?embed=1 (iframe on another site): only the toolbar, the path panel and the tree */
+html.embed body { padding: 8px; }
+html.embed .page > header, html.embed .pagenav { display: none; }
+html.embed body:has(.pagenav) .page { padding-bottom: 0; }
+html.embed body:has(.pagenav) .toast { bottom: 24px; }
 /* a long search placeholder ends in «…» instead of being cut */
 #q, #q::placeholder { text-overflow: ellipsis; }
 /* ==== end pagenav ==== */
