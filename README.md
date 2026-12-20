@@ -4,6 +4,12 @@
 
 تجمع المشجرة وجوه تصنيف الأفعال، وتعرض أقسامها وفروعها بطريقة بصرية تساعد على إدراك العلاقات بينها واستيعاب صورتها الكلية.
 
+### الروابط
+- الموقع (الصفحة الرئيسية): https://taliblabs.github.io/arabic-verbs/docs/
+- مشجرة العلم كاملًا: https://taliblabs.github.io/arabic-verbs/sarf.html
+- المشجرة الجامعة لتصنيف الأفعال: https://taliblabs.github.io/arabic-verbs/
+- المستودع: https://github.com/TalibLabs/arabic-verbs
+
 ### المميزات
 - عرض التصنيفات الصرفية في بنية شجرية تفاعلية.
 - إمكانية فتح الفروع وطيّها.
