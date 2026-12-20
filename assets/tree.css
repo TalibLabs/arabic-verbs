@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
-  --bg: #f2f7f6; --surface: #ffffff; --ink: #0f2523; --muted: #576f6c; --border: #d0e0dd;
-  --n1: #005d59; --n2: #006f6a; --n3: #00807a;
-  --grp-bg: #e1f2f0; --grp-bd: #7fc3bd; --leaf-bd: #b3d0cc;
-  --accent: #b34312; --accent-ink: #92350d; --accent-soft: #fdf1ea; --accent-bd: #e3b9a3;
-  --chip-bg: #ffffff; --line: #cfa48e;
+  --bg: #f1f9f7; --surface: #ffffff; --ink: #081f1b; --muted: #546864; --border: #d6e1de;
+  --n1: #004f44; --n2: #006457; --n3: #127a6b;
+  --grp-bg: #def4ef; --grp-bd: #83bfb3; --leaf-bd: #bad5ce;
+  --accent: #c15000; --accent-ink: #9e3f00; --accent-soft: #fff5eb; --accent-bd: #f0c099;
+  --chip-bg: #ffffff; --line: #e2aa7c;
   --ui: 'Thmanyah Sans', 'thmanyah sans', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
   --display: 'Thmanyah Serif Display', 'thmanyah serif display', 'Thmanyah Sans', 'thmanyah sans', 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
   --form: 'Thmanyah Serif Text', 'thmanyah serif text', 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Times New Roman', serif;
