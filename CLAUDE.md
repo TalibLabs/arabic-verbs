@@ -24,6 +24,14 @@ site and has shown it to the professor behind the material.
 - `.gitignore` ignores `*.pdf`, so the source PDF is not in the repo. Ask the owner for
   `sarf-doc-76.pdf` if you need to recheck the content.
 
+## The مشجرة العلم (`sarf.html`, 20 Dec 2026): the main goal
+
+One tree for the whole science, on the shared engine (`assets/`): root علم الصرف → ما يدخل فيه من الكلمات ·
+الأفعال المتصرفة (تصنيفها: the six branches with docs 4–75 folded in; تصريفها) · الأسماء المتمكنة · العمليات الصرفية
+(the last two are stubs from doc 3, as the course doesn't expand them). Each node gets its definition and a few
+examples (2–6) taken from the PDF, never the full lists. It opens on the four main branches (`mainDepth: 1`,
+`openAll: false`). Grow this tree; don't add per-document pages.
+
 ## Course pages (`docs/`, pilot started 20 Dec 2026)
 
 The whole course PDF is `الصرف.pdf` (759 pages, 77 documents, not in git); `docs-index.md` maps it.
@@ -176,3 +184,4 @@ Take screenshots and actually look at the connectors and the path highlight.
 
 - 2026-12-20: Started `http.server` on a fixed port (8765) that was already taken, and the browser loaded another app's page. Pick a free port (bind to port 0) and `curl` the title before testing.
 - 2026-12-20: Split page images into text lines with an absolute ink threshold; diacritics bridge the gaps, so neighbouring lines merged and some were skipped. Split at ink-density valleys (smoothed row density < 22% of the peak), and check that consecutive crops join up.
+- 2026-12-20: Swept the course PDF page by page, building one page per وثيقة (docs 1–14, 53, …) and heading for all 77. The owner wants **one مشجرة العلم**: a single tree, «حاوية العلم», that holds the whole science (root علم الصرف, every branch in its one place) with moderate examples, not a 700-page transcription. Use the وثائق as sources for nodes; don't mirror them as pages. Exercises and long verb lists are not branches.
