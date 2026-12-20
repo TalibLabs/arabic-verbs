@@ -134,7 +134,7 @@ button.ctl:disabled { opacity: .45; cursor: default; }
 .chip {
   font: 400 22px/2 var(--form); color: var(--ink); text-align: center; white-space: nowrap;
   background: var(--chip-bg); border: 1px solid var(--accent-bd); border-radius: 8px; padding: 0 6px;
-  animation: pop .26s ease-out both; animation-delay: calc(var(--i, 0) * 28ms);
+  animation: pop .26s ease-out both; animation-delay: calc(min(var(--i, 0), 12) * 28ms);
   transition: background .15s, border-color .15s, color .15s;
 }
 .chip:hover { border-color: var(--accent); }
@@ -240,3 +240,8 @@ table.plain td:first-child { color: var(--accent-ink); font-weight: 600; }
 /* Quran quotations, letter for letter from the document */
 .ayat { list-style: none; padding: 0; display: grid; gap: 8px; }
 .ayat .q { font: 400 22px/2.1 var(--form); color: var(--n1); }
+
+/* long example lists (dozens of verbs): a wider card with four columns; two on narrow screens */
+.node.has-forms.many { width: 640px; }
+.node.has-forms.many .chip { font-size: 21px; padding: 0 4px; }
+@media (max-width: 900px) { .node.has-forms.many { width: 100%; } }

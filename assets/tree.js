@@ -93,7 +93,9 @@
       if (cnt > 1) lbl.appendChild(mk('small', '', ar(cnt) + ' صيغ'));
       btn.appendChild(lbl);
       var chips = mk('span', 'chips');
-      var cols = n.cols || (n.forms.length === 1 ? 1 : 3);
+      var many = n.forms.length > 24;
+      if (many) btn.classList.add('many');
+      var cols = n.cols || (many ? 4 : n.forms.length === 1 ? 1 : 3);
       chips.style.setProperty('--cols', cols);
       if (cols === 2) chips.classList.add('wide');
       var idx = 0;
@@ -118,7 +120,9 @@
       var tog = mk('span', 'tog');
       tog.setAttribute('aria-hidden', 'true');
       btn.appendChild(tog);
-      var badge = mk('span', 'cnt', ar(n.kids.length));
+      /* a closed node shows its number of branches, or, when its only child is a forms card, its number of forms */
+      var only = n.kids.length === 1 && n.kids[0].forms ? realForms(n.kids[0]).length : 0;
+      var badge = mk('span', 'cnt', ar(only || n.kids.length));
       badge.setAttribute('aria-hidden', 'true');
       btn.appendChild(badge);
       btn.setAttribute('aria-expanded', 'true');
@@ -234,7 +238,7 @@
     setOpen(n, true);
     var chip = m[2] != null && n.chips[+m[2]] ? n.chips[+m[2]].el : null;
     select(n, chip);
-    setTimeout(function () { n.btn.scrollIntoView({ block: 'center', inline: 'center' }); }, 60);
+    setTimeout(function () { (chip || n.btn).scrollIntoView({ block: 'center', inline: 'center' }); }, 60);
     return true;
   }
   var toastEl = document.getElementById('toast'), toastT;
@@ -283,7 +287,9 @@
 
   var mainDepth = CFG.mainDepth == null ? 1 : CFG.mainDepth;
   function resetOpen(fn) { all.forEach(function (n) { setOpen(n, fn(n)); }); updateHL(); }
-  if (!readHash()) resetOpen(function (n) { return CFG.openAll === false ? n.depth < mainDepth : true; });
+  /* closed trees (openAll: false) start at the main branches; a share link then opens only its own path */
+  if (CFG.openAll === false) resetOpen(function (n) { return n.depth < mainDepth; });
+  if (!readHash() && CFG.openAll !== false) resetOpen(function () { return true; });
   window.addEventListener('hashchange', readHash);
 
   document.getElementById('btn-all').addEventListener('click', function () { resetOpen(function () { return true; }); });
@@ -399,7 +405,7 @@
     tree.style.transform = 'scale(' + s + ')';
   }
   if (window.ResizeObserver) {
-    var ro = new ResizeObserver(function () { fit(); updateHL(); });
+    var ro = new ResizeObserver(function () { requestAnimationFrame(function () { fit(); updateHL(); }); });
     ro.observe(tree); ro.observe(stage);
   }
   window.addEventListener('resize', fit);
