@@ -21,6 +21,8 @@ site and has shown it to the professor behind the material.
 - `مشجرة-تصنيف-الأفعال.html`: an identical copy kept for older links. **Keep both files
   byte-identical**: after editing `index.html`, run `cp index.html مشجرة-تصنيف-الأفعال.html`.
 - `README.md`: Arabic description, live link and feature list. Update it when features change.
+- The only source is `الصرف.pdf`. `تعديلات-وثائق-المدخل.pdf` (620 pp., «وثائق المدخل إلى النحو والصرف والإملاء») is a
+  different course: the owner says not to work on it. `النظرة-الشاملة.pdf` (2 pp.) is doc 3's map, already in `sarf.html`.
 - `.gitignore` ignores `*.pdf`, so the source PDF is not in the repo. Ask the owner for
   `sarf-doc-76.pdf` if you need to recheck the content.
 
